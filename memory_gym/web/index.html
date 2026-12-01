@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MemoryGym Interactive Laboratory</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="lab-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26">
+            <rect x="2" y="2" width="24" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="9" cy="10" r="2.2" fill="var(--accent)" />
+            <circle cx="19" cy="10" r="2.2" fill="var(--c-emerald)" />
+            <circle cx="14" cy="19" r="2.2" fill="var(--c-amber)" />
+            <line x1="9" y1="10" x2="19" y2="10" stroke="currentColor" stroke-width="1.3" opacity="0.6" />
+            <line x1="9" y1="10" x2="14" y2="19" stroke="currentColor" stroke-width="1.3" opacity="0.6" />
+            <line x1="19" y1="10" x2="14" y2="19" stroke="currentColor" stroke-width="1.3" opacity="0.6" />
+          </svg>
+        </div>
+        <div>
+          <h1>MemoryGym <span class="brand-sub">Interactive Laboratory v2</span></h1>
+          <p class="brand-caption">Universal Streaming Memory Benchmark &middot; Theory, Capacity Boundaries, Structural+Episodic &amp; Phase 05 Frontiers</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div id="results-status-pill" class="status-pill status-pending" title="Benchmark JSON status">
+          <span class="status-dot"></span>
+          <span id="results-status-text">Checking results&hellip;</span>
+        </div>
+        <button id="refresh-btn" class="btn btn-ghost" type="button" title="Reload /api/results">Reload Data</button>
+        <button id="theme-toggle" class="btn btn-ghost" type="button" title="Toggle light/dark instrument theme">Dark Mode</button>
+      </div>
+    </div>
+
+    <nav class="tab-bar" role="tablist" aria-label="Laboratory sections">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-labs">
+        <span class="tab-index">01</span> Interactive Math Labs
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-theory">
+        <span class="tab-index">02</span> Theory Proofs &amp; Verification
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-phase03">
+        <span class="tab-index">03</span> Capacity &amp; Failure Boundaries
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-phase04">
+        <span class="tab-index">04</span> Pareto Frontier &amp; Structural+Episodic
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-phase05">
+        <span class="tab-index">05</span> Phase 05: Frontiers &amp; Ablations
+      </button>
+    </nav>
+  </header>
+
+  <main class="lab-main">
+    <!-- =================================================================== -->
+    <!-- TAB 1: INTERACTIVE MATH LABS (6 LIVE INSTRUMENTS)                   -->
+    <!-- =================================================================== -->
+    <section id="tab-labs" class="tab-panel active" role="tabpanel">
+      <div class="section-intro">
+        <div>
+          <h2>Interactive Mathematical Apparatus</h2>
+          <p>Six live, browser-computed instruments illustrating the core theorems of streaming memory: programmable softmax retrieval, tied vs. decoupled bilinear geometry, Shannon rate&ndash;distortion limits, additive vs. delta rewriting, directional memory erase geometry, and multi-timescale SSM dynamics.</p>
+        </div>
+        <div class="formula-chip">
+          z<sub>t</sub> = E<sub>&theta;</sub>(x<sub>t</sub>) &nbsp;&rarr;&nbsp; M<sub>t</sub> = U<sub>&theta;</sub>(M<sub>t&minus;1</sub>, z<sub>t</sub>) &nbsp;&rarr;&nbsp; y<sub>t</sub> = R<sub>&theta;</sub>(M<sub>t</sub>, q<sub>t</sub>)
+        </div>
+      </div>
+
+      <div class="labs-grid">
+        <!-- LAB 1.1: PROGRAMMABLE ASSOCIATIVE MEMORY -->
+        <article class="card lab-card" id="lab-programmable">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Lab 1.1 &middot; Context-Conditioned Softmax</span>
+              <h3>Programmable Associative Memory</h3>
+            </div>
+            <span class="badge badge-info">Decoupled K &ne; V</span>
+          </div>
+          <p class="card-desc">
+            Switch the in-context key&ndash;value binding table without changing any network weights. Softmax retrieval
+            <span class="math">y = &sum;<sub>j</sub> softmax(&beta; q<sup>&top;</sup>k<sub>j</sub>) v<sub>j</sub></span>
+            routes arbitrary symbols to arbitrary target coordinates in 2D fruit space.
+          </p>
+
+          <div class="lab-split">
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label">In-Context Binding Table</label>
+                <div class="segmented" id="lab1-context">
+                  <button type="button" class="seg-btn active" data-val="A">Context A</button>
+                  <button type="button" class="seg-btn" data-val="B">Context B</button>
+                </div>
+                <div id="lab1-mapping-text" class="mapping-caption mono"></div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Query Symbol <span class="math">q</span></label>
+                <div class="segmented" id="lab1-query">
+                  <button type="button" class="seg-btn active" data-val="DAX">DAX</button>
+                  <button type="button" class="seg-btn" data-val="BLIK">BLIK</button>
+                  <button type="button" class="seg-btn" data-val="ZORP">ZORP</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="slider-row">
+                  <label class="control-label" for="lab1-beta">Selectivity <span class="math">&beta;</span></label>
+                  <span id="lab1-beta-val" class="mono value-pill">6.0</span>
+                </div>
+                <input id="lab1-beta" type="range" min="0.5" max="12.0" step="0.1" value="6.0" />
+                <div class="slider-ticks mono"><span>0.5 (diffuse)</span><span>6.0</span><span>12.0 (sharp)</span></div>
+              </div>
+
+              <div class="readout-box">
+                <div class="readout-title">Softmax Retrieval Weights &alpha;<sub>j</sub></div>
+                <div id="lab1-weights" class="weight-bars"></div>
+                <div class="metric-mini-grid">
+                  <div>
+                    <span class="mini-label">Retrieved y</span>
+                    <span id="lab1-y-vec" class="mono mini-val">(0.00, 0.00)</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Target Error ‖y&minus;v*‖</span>
+                    <span id="lab1-err" class="mono mini-val">0.000</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Attn Entropy H(&alpha;)</span>
+                    <span id="lab1-ent" class="mono mini-val">0.00 bits</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-viz">
+              <div class="viz-caption">2D Fruit Feature Space (Sweetness vs. Acidity)</div>
+              <svg id="lab1-svg" class="instrument-svg" viewBox="0 0 360 320" role="img" aria-label="2D fruit space scatter plot"></svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 1.2: TIED VS DECOUPLED MEMORY GEOMETRY -->
+        <article class="card lab-card" id="lab-geometry">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Lab 1.2 &middot; Bilinear Operator Symmetry</span>
+              <h3>Tied vs. Decoupled Memory Geometry</h3>
+            </div>
+            <span id="lab2-badge" class="badge badge-warn">Symmetric PSD</span>
+          </div>
+          <p class="card-desc">
+            Attempt to store a 90&deg; rotation <span class="math">e<sub>1</sub>&rarr;e<sub>2</sub>, e<sub>2</sub>&rarr;&minus;e<sub>1</sub></span>.
+            Tied memory (<span class="math">K=V</span>) yields <span class="math">M = &sum;v<sub>i</sub>v<sub>i</sub><sup>&top;</sup> &succeq; 0</span>, forcing
+            <span class="math">q<sup>&top;</sup>Mq &ge; 0</span> everywhere. Decoupled <span class="math">M = &sum;v<sub>i</sub>k<sub>i</sub><sup>&top;</sup></span> realizes arbitrary non-symmetric maps.
+          </p>
+
+          <div class="lab-split">
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label">Memory Parameterization</label>
+                <div class="segmented" id="lab2-mode">
+                  <button type="button" class="seg-btn active" data-val="tied">Tied K = V (PSD)</button>
+                  <button type="button" class="seg-btn" data-val="decoupled">Decoupled K, V (90&deg;)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="slider-row">
+                  <label class="control-label" for="lab2-theta">Query Angle <span class="math">&theta;</span></label>
+                  <span id="lab2-theta-val" class="mono value-pill">35&deg;</span>
+                </div>
+                <input id="lab2-theta" type="range" min="0" max="360" step="1" value="35" />
+                <div class="slider-ticks mono"><span>0&deg;</span><span>90&deg;</span><span>180&deg;</span><span>270&deg;</span><span>360&deg;</span></div>
+              </div>
+
+              <div class="readout-box">
+                <div class="readout-title">2&times;2 Memory Matrix M &amp; Spectral Diagnostics</div>
+                <div class="matrix-and-stats">
+                  <div class="matrix-bracket">
+                    <div id="lab2-matrix" class="matrix-grid mono"></div>
+                  </div>
+                  <div class="spectral-list mono">
+                    <div><span>Symmetry:</span> <strong id="lab2-sym">&mdash;</strong></div>
+                    <div><span>Eigenvalues:</span> <strong id="lab2-eigs">&mdash;</strong></div>
+                    <div><span>Rayleigh q<sup>&top;</sup>Mq:</span> <strong id="lab2-rayleigh">&mdash;</strong></div>
+                    <div><span>Angle &ang;(q, Mq):</span> <strong id="lab2-angle">&mdash;</strong></div>
+                    <div><span>90&deg; Target Err:</span> <strong id="lab2-err">&mdash;</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-viz">
+              <div class="viz-caption">Unit Circle: Query q, Output Mq &amp; 90&deg; Target Rq</div>
+              <svg id="lab2-svg" class="instrument-svg" viewBox="0 0 360 320" role="img" aria-label="Unit circle query and retrieved vector"></svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 1.3: MEMORY CAPACITY & SHANNON BOUND -->
+        <article class="card lab-card" id="lab-shannon">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Lab 1.3 &middot; Information-Theoretic Limits</span>
+              <h3>Memory Capacity &amp; Shannon Bound Lab</h3>
+            </div>
+            <span id="lab3-badge" class="badge badge-fail">Shannon Impossible</span>
+          </div>
+          <p class="card-desc">
+            No memory operator&mdash;regardless of architecture or training&mdash;can store <span class="math">N</span> independent <span class="math">b</span>-bit
+            associations losslessly in fewer than <span class="math">B = N&middot;b</span> bits. Below the Shannon bound, Gaussian Rate&ndash;Distortion
+            <span class="math">R(D) = &frac12; log<sub>2</sub>(&sigma;&sup2;/D)</span> sets an unavoidable MSE floor.
+          </p>
+
+          <div class="lab-split">
+            <div class="lab-controls">
+              <div class="control-group">
+                <div class="slider-row">
+                  <label class="control-label" for="lab3-n">Random Associations <span class="math">N</span></label>
+                  <span id="lab3-n-val" class="mono value-pill">256</span>
+                </div>
+                <input id="lab3-n" type="range" min="16" max="1024" step="16" value="256" />
+                <div class="slider-ticks mono"><span>16</span><span>256</span><span>512</span><span>1024</span></div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Bits per Stored Value <span class="math">b</span></label>
+                <div class="segmented" id="lab3-bits">
+                  <button type="button" class="seg-btn" data-val="8">8 b</button>
+                  <button type="button" class="seg-btn active" data-val="16">16 b</button>
+                  <button type="button" class="seg-btn" data-val="32">32 b</button>
+                  <button type="button" class="seg-btn" data-val="64">64 b</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="slider-row">
+                  <label class="control-label" for="lab3-budget">Memory Budget (Bytes)</label>
+                  <span id="lab3-budget-val" class="mono value-pill">512 B</span>
+                </div>
+                <input id="lab3-budget" type="range" min="64" max="4096" step="64" value="512" />
+                <div class="slider-ticks mono"><span>64 B</span><span>1024 B</span><span>2048 B</span><span>4096 B</span></div>
+              </div>
+
+              <div class="readout-box">
+                <div class="metric-mini-grid cols-2">
+                  <div>
+                    <span class="mini-label">Required Entropy H = N&middot;b</span>
+                    <span id="lab3-req-bits" class="mono mini-val">4,096 bits</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Available State B = 8&middot;Bytes</span>
+                    <span id="lab3-avail-bits" class="mono mini-val">4,096 bits</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Compression Ratio H / B</span>
+                    <span id="lab3-ratio" class="mono mini-val">1.00&times;</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Rate per Scalar R<sub>avail</sub></span>
+                    <span id="lab3-rate" class="mono mini-val">16.00 b/val</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Min Distortion D<sub>min</sub>/&sigma;&sup2;</span>
+                    <span id="lab3-dmin" class="mono mini-val">0.0000</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Shannon Feasibility</span>
+                    <span id="lab3-feas" class="mono mini-val">FEASIBLE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-viz">
+              <div class="viz-caption">Gaussian Rate&ndash;Distortion Frontier R(D) (bits / scalar coordinate)</div>
+              <svg id="lab3-svg" class="instrument-svg" viewBox="0 0 360 320" role="img" aria-label="Gaussian rate distortion curve"></svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 1.4: MEMORY REWRITING LAB (ADDITIVE VS DELTA RULE) -->
+        <article class="card lab-card" id="lab-rewriting">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Lab 1.4 &middot; Plasticity &amp; Key Interference</span>
+              <h3>Memory Rewriting: Additive vs. Delta Rule</h3>
+            </div>
+            <span id="lab4-badge" class="badge badge-pass">Delta Error-Correcting</span>
+          </div>
+          <p class="card-desc">
+            Store <span class="math">k<sub>1</sub>&rarr;(1, 0)</span> and untouched <span class="math">k<sub>2</sub>&rarr;(0, 1)</span> with cosine similarity <span class="math">&rho;</span>,
+            then overwrite <span class="math">k<sub>1</sub>&rarr;v<sub>new</sub></span>. Additive updates accumulate stale ghost memories; Delta Rule cancels the old projection, yet still suffers interference when <span class="math">&rho; &gt; 0</span>.
+          </p>
+
+          <div class="lab-split">
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label">Update Operator</label>
+                <div class="segmented" id="lab4-rule">
+                  <button type="button" class="seg-btn" data-val="additive">Additive (M + v k<sup>&top;</sup>)</button>
+                  <button type="button" class="seg-btn active" data-val="delta">Delta (M + &eta;(v&minus;Mk)k<sup>&top;</sup>)</button>
+                </div>
+              </div>
+
+              <div class="control-group two-col-sliders">
+                <div>
+                  <div class="slider-row">
+                    <label class="control-label" for="lab4-vx">New Target v<sub>x</sub></label>
+                    <span id="lab4-vx-val" class="mono value-pill">-1.00</span>
+                  </div>
+                  <input id="lab4-vx" type="range" min="-1.5" max="1.5" step="0.05" value="-1.0" />
+                </div>
+                <div>
+                  <div class="slider-row">
+                    <label class="control-label" for="lab4-vy">New Target v<sub>y</sub></label>
+                    <span id="lab4-vy-val" class="mono value-pill">0.00</span>
+                  </div>
+                  <input id="lab4-vy" type="range" min="-1.5" max="1.5" step="0.05" value="0.0" />
+                </div>
+              </div>
+
+              <div class="control-group two-col-sliders">
+                <div>
+                  <div class="slider-row">
+                    <label class="control-label" for="lab4-eta">Learning Rate <span class="math">&eta;</span></label>
+                    <span id="lab4-eta-val" class="mono value-pill">1.00</span>
+                  </div>
+                  <input id="lab4-eta" type="range" min="0.1" max="1.5" step="0.05" value="1.0" />
+                </div>
+                <div>
+                  <div class="slider-row">
+                    <label class="control-label" for="lab4-rho">Key Correlation <span class="math">&rho;</span></label>
+                    <span id="lab4-rho-val" class="mono value-pill">0.00</span>
+                  </div>
+                  <input id="lab4-rho" type="range" min="0.0" max="0.95" step="0.05" value="0.0" />
+                </div>
+              </div>
+
+              <div class="readout-box">
+                <div class="metric-mini-grid cols-2">
+                  <div>
+                    <span class="mini-label">Retrieved Mk<sub>1</sub></span>
+                    <span id="lab4-ret1" class="mono mini-val">(-1.00, 0.00)</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Edit L2 Error ‖Mk<sub>1</sub>&minus;v<sub>new</sub>‖</span>
+                    <span id="lab4-err1" class="mono mini-val">0.000</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Untouched Mk<sub>2</sub></span>
+                    <span id="lab4-ret2" class="mono mini-val">(0.00, 1.00)</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Interference ‖Mk<sub>2</sub>&minus;v<sub>2</sub>‖</span>
+                    <span id="lab4-err2" class="mono mini-val">0.000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-viz">
+              <div class="viz-caption">Value Space: Overwrite Plasticity (k<sub>1</sub>) vs. Interference (k<sub>2</sub>)</div>
+              <svg id="lab4-svg" class="instrument-svg" viewBox="0 0 360 320" role="img" aria-label="Additive vs Delta rule vector comparison"></svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 1.5: DIRECTIONAL MEMORY ERASE GEOMETRY -->
+        <article class="card lab-card" id="lab-erase">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Lab 1.5 &middot; Rank-1 Householder / EDA Projection</span>
+              <h3>Directional Memory Erase Geometry</h3>
+            </div>
+            <span id="lab5-badge" class="badge badge-pass">Orthogonal Projection (&beta;=1)</span>
+          </div>
+          <p class="card-desc">
+            Inspect the directional erase operator <span class="math">m' = m &minus; &beta;(m<sup>&top;</sup>k<sub>e</sub>)k<sub>e</sub></span>.
+            At <span class="math">&beta; = 1</span>, it projects <span class="math">m</span> onto the orthogonal complement <span class="math">k<sub>e</sub><sup>&perp;</sup></span>;
+            decoupling <span class="math">k<sub>e</sub> &ne; k<sub>w</sub></span> (Gated DeltaNet-2 / EDA) erases selectively along a decorrelated axis!
+          </p>
+
+          <div class="lab-split">
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label">Erase Addressing Mode</label>
+                <div class="segmented" id="lab5-mode">
+                  <button type="button" class="seg-btn active" data-val="coupled">Coupled (k<sub>e</sub> = k<sub>w</sub>)</button>
+                  <button type="button" class="seg-btn" data-val="decoupled">Decoupled (k<sub>e</sub> &ne; k<sub>w</sub>)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="slider-row">
+                  <label class="control-label" for="lab5-theta">Write Key Direction <span class="math">&theta;<sub>k</sub></span></label>
+                  <span id="lab5-theta-val" class="mono value-pill">30&deg;</span>
+                </div>
+                <input id="lab5-theta" type="range" min="0" max="180" step="1" value="30" />
+                <div class="slider-ticks mono"><span>0&deg;</span><span>45&deg;</span><span>90&deg;</span><span>135&deg;</span><span>180&deg;</span></div>
+              </div>
+
+              <div class="control-group two-col-sliders">
+                <div>
+                  <div class="slider-row">
+                    <label class="control-label" for="lab5-beta">Erase Strength <span class="math">&beta;</span></label>
+                    <span id="lab5-beta-val" class="mono value-pill">1.00</span>
+                  </div>
+                  <input id="lab5-beta" type="range" min="0.0" max="1.5" step="0.05" value="1.0" />
+                </div>
+                <div>
+                  <div class="slider-row">
+                    <label class="control-label" for="lab5-offset">Decoupled &Delta;&theta;<sub>e</sub></label>
+                    <span id="lab5-offset-val" class="mono value-pill">35&deg;</span>
+                  </div>
+                  <input id="lab5-offset" type="range" min="-60" max="60" step="1" value="35" />
+                </div>
+              </div>
+
+              <div class="readout-box">
+                <div class="metric-mini-grid cols-2">
+                  <div>
+                    <span class="mini-label">Residual m'<sup>&top;</sup>k<sub>e</sub></span>
+                    <span id="lab5-res-ke" class="mono mini-val">0.000</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Projection on k<sub>w</sub></span>
+                    <span id="lab5-res-kw" class="mono mini-val">0.000</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Post-Erase m'</span>
+                    <span id="lab5-mprime" class="mono mini-val">(0.00, 0.00)</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Norm Ratio ‖m'‖ / ‖m‖</span>
+                    <span id="lab5-norm-ratio" class="mono mini-val">0.000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-viz">
+              <div class="viz-caption">2D State Space: Memory m, Hyperplane k<sub>e</sub><sup>&perp;</sup> &amp; Erased m'</div>
+              <svg id="lab5-svg" class="instrument-svg" viewBox="0 0 360 320" role="img" aria-label="Directional memory erase geometry"></svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- LAB 1.6: DYNAMICAL SSM HALF-LIFE -->
+        <article class="card lab-card" id="lab-ssm">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Lab 1.6 &middot; Selective State-Space Retention</span>
+              <h3>Dynamical SSM Half-Life &amp; Multi-Timescale Spectrum</h3>
+            </div>
+            <span id="lab6-badge" class="badge badge-info">&tau;<sub>1/2</sub> = 6.6 steps</span>
+          </div>
+          <p class="card-desc">
+            A recurrent state-space mode with retention eigenvalue <span class="math">a &isin; (0, 1)</span> exhibits exponential impulse response
+            <span class="math">h(&tau;) = a<sup>&tau;</sup></span> with half-life <span class="math">&tau;<sub>1/2</sub> = &minus;ln 2 / ln a</span>.
+            Parallel log-spaced modes span fast forgetting and long-horizon retention simultaneously.
+          </p>
+
+          <div class="lab-split">
+            <div class="lab-controls">
+              <div class="control-group">
+                <div class="slider-row">
+                  <label class="control-label" for="lab6-a">Retention Eigenvalue <span class="math">a</span></label>
+                  <span id="lab6-a-val" class="mono value-pill">0.90</span>
+                </div>
+                <input id="lab6-a" type="range" min="0.50" max="0.99" step="0.01" value="0.90" />
+                <div class="slider-ticks mono"><span>0.50 (rapid)</span><span>0.75</span><span>0.90</span><span>0.99 (long)</span></div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Multi-Timescale SSM Overlay (a &isin; {0.65, 0.85, 0.95, 0.995})</label>
+                <div class="segmented" id="lab6-overlay">
+                  <button type="button" class="seg-btn active" data-val="on">Show 4-Scale Bank</button>
+                  <button type="button" class="seg-btn" data-val="off">Single Mode Only</button>
+                </div>
+              </div>
+
+              <div class="readout-box">
+                <div class="metric-mini-grid cols-2">
+                  <div>
+                    <span class="mini-label">Half-Life &tau;<sub>1/2</sub> = &minus;ln2/ln a</span>
+                    <span id="lab6-halflife" class="mono mini-val">6.58 steps</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">10% Horizon &tau;<sub>10%</sub></span>
+                    <span id="lab6-t10" class="mono mini-val">21.85 steps</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Retention at &tau;=32 (a<sup>32</sup>)</span>
+                    <span id="lab6-a32" class="mono mini-val">3.4%</span>
+                  </div>
+                  <div>
+                    <span class="mini-label">Effective Window 1/(1&minus;a)</span>
+                    <span id="lab6-window" class="mono mini-val">10.0 steps</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-viz">
+              <div class="viz-caption">Impulse Response h(&tau;) = a<sup>&tau;</sup> Across Retention Lag &tau;</div>
+              <svg id="lab6-svg" class="instrument-svg" viewBox="0 0 360 320" role="img" aria-label="SSM impulse response and half-life curve"></svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: THEORY PROOFS & VERIFICATION                                 -->
+    <!-- =================================================================== -->
+    <section id="tab-theory" class="tab-panel" role="tabpanel">
+      <div class="section-intro">
+        <div>
+          <h2>Phase 02 &middot; Analytical Verification Scoreboard</h2>
+          <p>Exact numerical verification of all foundational memory theorems executed by <code>memory_gym.operators.theory_checks</code> (including Test-Time Ridge Regression whitening).</p>
+        </div>
+        <div id="theory-summary-pill" class="formula-chip">Waiting for benchmark results&hellip;</div>
+      </div>
+
+      <div id="theory-pending" class="pending-card hidden">
+        <h3>Benchmark Results Pending</h3>
+        <p>Run <code>python -m memory_gym.experiments.run_all</code> to generate <code>memory_gym/results/benchmark_results.json</code>, then click <strong>Reload Data</strong>.</p>
+      </div>
+
+      <div id="theory-meta-bar" class="meta-strip hidden"></div>
+      <div id="theory-cards" class="theory-grid"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: CAPACITY & FAILURE BOUNDARIES (PHASE 03)                     -->
+    <!-- =================================================================== -->
+    <section id="tab-phase03" class="tab-panel" role="tabpanel">
+      <div class="section-intro">
+        <div>
+          <h2>Phase 03 &middot; Empirical Capacity &amp; Failure Boundaries</h2>
+          <p>Multi-seed sweeps isolating memory operator limits (Track 1: Ideal KV) and learned encoder&ndash;memory interactions (Track 2: End-to-End with matched active parameter budgets).</p>
+        </div>
+        <div class="legend-hint">Click any operator in a chart legend to toggle its series. Hover points for mean &plusmn; std details.</div>
+      </div>
+
+      <div id="phase03-pending" class="pending-card hidden">
+        <h3>Phase 03 Benchmark Results Pending</h3>
+        <p>Waiting for <code>memory_gym/results/benchmark_results.json</code>. Once available, all M1&ndash;M7 curves and Track 1 vs. Track 2 tables populate automatically.</p>
+      </div>
+
+      <div id="phase03-content" class="charts-layout hidden">
+        <!-- Row 1: M1 Capacity & M1 Correlation -->
+        <div class="chart-row-2">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">M1 &middot; Associative Recall Scaling</span>
+                <h3>Capacity Curve vs. Number of Pairs N</h3>
+              </div>
+              <div class="segmented compact" id="m1-cap-metric">
+                <button type="button" class="seg-btn active" data-val="recall_acc">Accuracy</button>
+                <button type="button" class="seg-btn" data-val="recoverable_bits">MI Bits</button>
+                <button type="button" class="seg-btn" data-val="recoverable_bits_rd">R(D) Bits</button>
+                <button type="button" class="seg-btn" data-val="eta_memory">&eta;<sub>mem</sub></button>
+                <button type="button" class="seg-btn" data-val="mse">MSE</button>
+              </div>
+            </div>
+            <div id="chart-m1-capacity-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-m1-capacity" class="chart-svg" viewBox="0 0 600 320"></svg>
+            </div>
+            <p class="chart-footnote">Compare scale-invariant MI Bits vs. uncalibrated R(D) Bits to observe calibration effects. Dashed curve shows Shannon source entropy H(V|K).</p>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">M1 &middot; Non-Orthogonal Interference</span>
+                <h3>Key Correlation Stress Test (&rho; Sweep)</h3>
+              </div>
+              <div class="segmented compact" id="m1-corr-metric">
+                <button type="button" class="seg-btn active" data-val="recall_acc">Accuracy</button>
+                <button type="button" class="seg-btn" data-val="mse">MSE</button>
+                <button type="button" class="seg-btn" data-val="recoverable_bits">Bits</button>
+              </div>
+            </div>
+            <div id="chart-m1-corr-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-m1-corr" class="chart-svg" viewBox="0 0 600 320"></svg>
+            </div>
+            <p class="chart-footnote">As pairwise key cosine similarity &rho; &rarr; 0.9, online ridge whitening and decoupled erase-write separate cleanly from Hebbian superposition.</p>
+          </article>
+        </div>
+
+        <!-- Row 2: M5 Memory Editing (Plasticity vs Interference) -->
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">M5 &middot; Dynamic State Rewriting</span>
+              <h3>Memory Editing: Plasticity (Edited Keys) vs. Interference (Untouched Keys)</h3>
+            </div>
+            <div class="segmented compact" id="m5-edit-metric">
+              <button type="button" class="seg-btn active" data-val="acc">Recall Accuracy</button>
+              <button type="button" class="seg-btn" data-val="mse">MSE Error</button>
+            </div>
+          </div>
+          <div id="chart-m5-legend" class="chart-legend"></div>
+          <div class="chart-row-2 inner-pair">
+            <div>
+              <div class="subchart-title">Edited Keys (Plasticity &mdash; higher accuracy / lower MSE is better)</div>
+              <svg id="chart-m5-edited" class="chart-svg" viewBox="0 0 560 280"></svg>
+            </div>
+            <div>
+              <div class="subchart-title">Untouched Keys (Stability &mdash; resistance to collateral interference)</div>
+              <svg id="chart-m5-untouched" class="chart-svg" viewBox="0 0 560 280"></svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 3: M3 Controlled Entropy Regimes -->
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">M3 &middot; Controlled Information Regimes</span>
+              <h3>Compression &amp; Extrapolation Across Source Entropy Regimes</h3>
+            </div>
+            <div class="segmented compact" id="m3-metric">
+              <button type="button" class="seg-btn active" data-val="recoverable_bits">Recoverable Bits</button>
+              <button type="button" class="seg-btn" data-val="future_extrap_acc">Future Extrap Acc</button>
+              <button type="button" class="seg-btn" data-val="eta_memory">&eta;<sub>memory</sub></button>
+              <button type="button" class="seg-btn" data-val="recall_acc">Overall Acc</button>
+            </div>
+          </div>
+          <div id="chart-m3-legend" class="chart-legend"></div>
+          <div class="chart-row-2 inner-pair">
+            <div>
+              <div class="subchart-title">Per-Regime Operator Comparison</div>
+              <svg id="chart-m3-bars" class="chart-svg" viewBox="0 0 580 300"></svg>
+            </div>
+            <div class="table-scroll">
+              <div class="subchart-title">Entropy, Extrapolation &amp; Efficiency Summary</div>
+              <table id="table-m3" class="data-table"></table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 4: M2 Pattern Completion & M7 Temporal Retention -->
+        <div class="chart-row-2">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">M2 &middot; Auto-Associative Denoising</span>
+                <h3>Pattern Completion Under Cue Noise</h3>
+              </div>
+              <div class="segmented compact" id="m2-metric">
+                <button type="button" class="seg-btn active" data-val="cosine_sim">Cosine Sim</button>
+                <button type="button" class="seg-btn" data-val="mse">MSE</button>
+                <button type="button" class="seg-btn" data-val="recall_acc">Accuracy</button>
+              </div>
+            </div>
+            <div id="chart-m2-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-m2" class="chart-svg" viewBox="0 0 600 300"></svg>
+            </div>
+            <p class="chart-footnote">Tests whether tied auto-associative memory (K=V) shines on pattern completion where keys and values coincide.</p>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">M7 &middot; Distractor Interference &amp; Retention Lag</span>
+                <h3>Temporal Retention Across Distractor Depth</h3>
+              </div>
+              <div class="segmented compact" id="m7-slice">
+                <button type="button" class="seg-btn active" data-val="early_acc">Early</button>
+                <button type="button" class="seg-btn" data-val="mid_acc">Mid</button>
+                <button type="button" class="seg-btn" data-val="recent_acc">Recent</button>
+                <button type="button" class="seg-btn" data-val="recall_acc">Overall</button>
+              </div>
+            </div>
+            <div id="chart-m7-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-m7" class="chart-svg" viewBox="0 0 600 300"></svg>
+            </div>
+            <p class="chart-footnote">Compares early, mid, and recent target recall as distractor writes increase from 0 to 48.</p>
+          </article>
+        </div>
+
+        <!-- Row 5: Track 1 vs Track 2 Side-by-Side Comparison -->
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Phase 03B &middot; Matched Active-Parameter &amp; Compute Comparison</span>
+              <h3>Track 1 (Ideal KV) vs. Track 2 (Learned End-to-End Encoders)</h3>
+            </div>
+            <div class="segmented compact" id="t2-task">
+              <button type="button" class="seg-btn active" data-val="m1_e2e">M1 Associative</button>
+              <button type="button" class="seg-btn" data-val="m5_e2e">M5 Position-Blind</button>
+              <button type="button" class="seg-btn" data-val="m5_e2e_timestamped">M5 Timestamped</button>
+            </div>
+          </div>
+          <div class="chart-row-2 inner-pair">
+            <div>
+              <div class="subchart-title">Track 1 Ideal Reference vs. Track 2 Learned E2E</div>
+              <svg id="chart-track2" class="chart-svg" viewBox="0 0 580 300"></svg>
+            </div>
+            <div class="table-scroll">
+              <div class="subchart-title">Active Parameter Count, Training Steps &amp; Generalization Table</div>
+              <table id="table-track2" class="data-table"></table>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: PARETO FRONTIER & STRUCTURAL+EPISODIC (PHASE 04)             -->
+    <!-- =================================================================== -->
+    <section id="tab-phase04" class="tab-panel" role="tabpanel">
+      <div class="section-intro">
+        <div>
+          <h2>Phase 04 &middot; Pareto Frontier &amp; Structural+Episodic Synthesis</h2>
+          <p>Evaluating <span class="math">M = M<sub>structural</sub> + M<sub>episodic</sub></span> against classical attention and fast-weight baselines on latent-world OOD generalization, exception memorization, and honest nonlinear stress tests.</p>
+        </div>
+        <div class="formula-chip">
+          &epsilon;<sub>t</sub> = v<sub>t</sub> &minus; f<sub>struct</sub>(k<sub>t</sub>) &nbsp;&middot;&nbsp; v&#770;(q) = f<sub>struct</sub>(q) + g(q)&sum;&alpha;<sub>i</sub>(q)&epsilon;<sub>i</sub>
+        </div>
+      </div>
+
+      <div id="phase04-pending" class="pending-card hidden">
+        <h3>Phase 04 Benchmark Results Pending</h3>
+        <p>Waiting for <code>memory_gym/results/benchmark_results.json</code> to render Pareto frontiers, exception sweeps, and world complexity diagnostics.</p>
+      </div>
+
+      <div id="phase04-content" class="charts-layout hidden">
+        <!-- Row 1: Pareto Frontier Scatter -->
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Pareto Efficiency Analysis</span>
+              <h3>Empirical Memory Efficiency Pareto Frontier</h3>
+            </div>
+            <div class="controls-inline">
+              <div class="segmented compact" id="pareto-mode">
+                <button type="button" class="seg-btn active" data-val="pareto_m4">M4 Latent World + Exceptions</button>
+                <button type="button" class="seg-btn" data-val="pareto_m1">M1 Associative (N=32)</button>
+              </div>
+              <div class="segmented compact" id="pareto-yscale" title="Toggle Log vs Linear Y-axis scale">
+                <button type="button" class="seg-btn active" data-val="log">Log Y</button>
+                <button type="button" class="seg-btn" data-val="linear">Linear Y</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-row-2 inner-pair pareto-split">
+            <div>
+              <div id="chart-pareto-legend" class="chart-legend"></div>
+              <svg id="chart-pareto" class="chart-svg" viewBox="0 0 640 360"></svg>
+            </div>
+            <div class="table-scroll">
+              <div class="subchart-title">Pareto Frontier Points &amp; Dominance Status</div>
+              <table id="table-pareto" class="data-table"></table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2: Exception Fraction Sweep -->
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">M4 &middot; Linear World + Arbitrary Exceptions</span>
+              <h3>Structural + Episodic Across Exception Fraction Sweep</h3>
+            </div>
+            <span class="badge badge-info">Lower MSE is Better</span>
+          </div>
+          <div id="chart-exc-legend" class="chart-legend"></div>
+          <div class="chart-row-3">
+            <div>
+              <div class="subchart-title">Seen Structural MSE</div>
+              <svg id="chart-exc-struct" class="chart-svg" viewBox="0 0 420 270"></svg>
+            </div>
+            <div>
+              <div class="subchart-title">Seen Exception MSE</div>
+              <svg id="chart-exc-except" class="chart-svg" viewBox="0 0 420 270"></svg>
+            </div>
+            <div>
+              <div class="subchart-title">Unseen OOD MSE (1.8&times; Shift)</div>
+              <svg id="chart-exc-ood" class="chart-svg" viewBox="0 0 420 270"></svg>
+            </div>
+          </div>
+          <div class="table-scroll mt-12">
+            <div class="subchart-title">Memory Footprint (State Bytes) &amp; Peak Exception Sweep Breakdown</div>
+            <table id="table-exc" class="data-table"></table>
+          </div>
+        </article>
+
+        <!-- Row 3: World Complexity Comparison with Honest Analysis -->
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Honest Inductive-Bias Stress Test</span>
+              <h3>World Complexity Comparison (Linear, Low-Rank, Polynomial, Periodic)</h3>
+            </div>
+            <div class="segmented compact" id="world-metric">
+              <button type="button" class="seg-btn active" data-val="unseen_ood_mse">Unseen OOD MSE</button>
+              <button type="button" class="seg-btn" data-val="unseen_id_mse">Unseen ID MSE</button>
+              <button type="button" class="seg-btn" data-val="seen_structural_mse">Seen MSE</button>
+            </div>
+          </div>
+          <div id="world-honest-badges" class="honest-badges"></div>
+          <div id="chart-world-legend" class="chart-legend"></div>
+          <div class="chart-row-2 inner-pair">
+            <div>
+              <div class="subchart-title">Error by World Family (Lower is Better)</div>
+              <svg id="chart-world" class="chart-svg" viewBox="0 0 580 310"></svg>
+            </div>
+            <div class="table-scroll">
+              <div class="subchart-title">World Complexity Quantitative Matrix</div>
+              <table id="table-world" class="data-table"></table>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: PHASE 05 — FRONTIERS, ABLATIONS & THESIS                     -->
+    <!-- =================================================================== -->
+    <section id="tab-phase05" class="tab-panel" role="tabpanel">
+      <div class="section-intro">
+        <div>
+          <h2>Phase 05 &middot; Frontier Synthesis, Ablations &amp; Core Thesis</h2>
+          <p>Mechanism-isolated ablations, exact discrete Shannon capacity cliff, nonlinear TTT-MLP+Episodic generalization, M8 non-stationary rule-shift plasticity, O(T) vs. O(1) amortized compute crossover, and the Information Bottleneck plane.</p>
+        </div>
+        <div class="formula-chip">
+          I(H; M) vs. I(M; Y) &nbsp;&middot;&nbsp; O(T) Explicit vs. O(1) Compiled Memory
+        </div>
+      </div>
+
+      <div id="phase05-pending" class="pending-card hidden">
+        <h3>Phase 05 Benchmark Data Pending</h3>
+        <p>Run the v2 benchmark suite (<code>python -m memory_gym.experiments.run_all</code>) to populate Phase 05 ablations, Shannon cliff, nonlinear worlds, M8 rule shift, amortized compute, and Information Bottleneck diagnostics.</p>
+      </div>
+
+      <div id="phase05-content" class="charts-layout hidden">
+        <!-- Row 1: 6-Way Phase 04 Ablation Matrix & True Shannon Cliff -->
+        <div class="chart-row-2">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">Phase 04 Mechanism Isolation</span>
+                <h3>6-Way Structural+Episodic Ablation Matrix</h3>
+              </div>
+              <span class="badge badge-info">M4 &middot; 25% Exceptions</span>
+            </div>
+            <div id="chart-ablation-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-ablation" class="chart-svg" viewBox="0 0 600 300"></svg>
+            </div>
+            <div class="table-scroll mt-12">
+              <table id="table-ablation" class="data-table"></table>
+            </div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">M1 Exact Discrete Codeword Bound</span>
+                <h3>True Shannon Capacity Cliff (B / H(X) Sweep)</h3>
+              </div>
+              <div class="segmented compact" id="shannon-cliff-metric">
+                <button type="button" class="seg-btn active" data-val="info_retention_ratio">Retention I/H</button>
+                <button type="button" class="seg-btn" data-val="recoverable_bits">Recov. Bits</button>
+                <button type="button" class="seg-btn" data-val="recall_acc">Accuracy</button>
+              </div>
+            </div>
+            <div id="chart-shannon-cliff-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-shannon-cliff" class="chart-svg" viewBox="0 0 600 300"></svg>
+            </div>
+            <p class="chart-footnote">Vertical dashed line marks the exact Shannon lossless wall B = H(X); diagonal bound shows theoretical ceiling min(1, B/H(X)).</p>
+          </article>
+        </div>
+
+        <!-- Row 2: Nonlinear Worlds (TTT-MLP + Episodic) & M8 Rule-Shift Plasticity -->
+        <div class="chart-row-2">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">Phase 05 &middot; Attacking the Nonlinear Boundary</span>
+                <h3>Nonlinear Worlds: TTT-MLP+Episodic vs. Baselines</h3>
+              </div>
+              <div class="segmented compact" id="p5-nl-metric">
+                <button type="button" class="seg-btn active" data-val="unseen_ood_mse">Unseen OOD</button>
+                <button type="button" class="seg-btn" data-val="unseen_id_mse">Unseen ID</button>
+                <button type="button" class="seg-btn" data-val="seen_exception_mse">Exception</button>
+                <button type="button" class="seg-btn" data-val="seen_structural_mse">Seen Struct</button>
+              </div>
+            </div>
+            <div id="chart-p5-nl-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-p5-nl" class="chart-svg" viewBox="0 0 600 300"></svg>
+            </div>
+            <div class="table-scroll mt-12">
+              <table id="table-p5-nl" class="data-table"></table>
+            </div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">M8 &middot; Non-Stationary Latent Rule Shift</span>
+                <h3>Rule-Shift Plasticity (Phase 1 &rarr; Phase 2)</h3>
+              </div>
+              <div class="segmented compact" id="p5-m8-metric">
+                <button type="button" class="seg-btn active" data-val="new_rule_ood_mse">New Rule OOD</button>
+                <button type="button" class="seg-btn" data-val="new_rule_id_mse">New Rule ID</button>
+                <button type="button" class="seg-btn" data-val="mse">Overall MSE</button>
+              </div>
+            </div>
+            <div id="chart-p5-m8-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-p5-m8" class="chart-svg" viewBox="0 0 600 300"></svg>
+            </div>
+            <div class="table-scroll mt-12">
+              <table id="table-p5-m8" class="data-table"></table>
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 3: Amortized Compute Scaling & Information Bottleneck Plane -->
+        <div class="chart-row-2">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">Amortized Compute Scaling</span>
+                <h3>Query-Time FLOPs vs. History Length T (O(T) vs. O(1))</h3>
+              </div>
+              <div class="segmented compact" id="p5-amort-metric">
+                <button type="button" class="seg-btn active" data-val="read_flops_per_query">Query FLOPs</button>
+                <button type="button" class="seg-btn" data-val="unseen_ood_mse">OOD MSE</button>
+                <button type="button" class="seg-btn" data-val="state_bytes">State Bytes</button>
+              </div>
+            </div>
+            <div id="chart-p5-amort-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-p5-amort" class="chart-svg" viewBox="0 0 600 310"></svg>
+            </div>
+            <p class="chart-footnote">Explicit KV attention read cost scales linearly O(T) with history length, while compiled structural/fast-weight memory stays O(1).</p>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">Information Bottleneck Plane</span>
+                <h3>History Compression I(H; M) vs. Predictive Sufficiency I(M; Y)</h3>
+              </div>
+              <div class="segmented compact" id="p5-ib-world">
+                <button type="button" class="seg-btn active" data-val="all">All Worlds</button>
+              </div>
+            </div>
+            <div id="chart-p5-ib-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-p5-ib" class="chart-svg" viewBox="0 0 600 310"></svg>
+            </div>
+            <div class="table-scroll mt-12">
+              <table id="table-p5-ib" class="data-table"></table>
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 4: M6 Compositional (1-Hop vs 2-Hop) & M5 Position-Blind vs Timestamped Track 2 -->
+        <div class="chart-row-2">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">M6 &middot; Iterative Multi-Hop Retrieval</span>
+                <h3>Compositional Memory: 1-Hop vs. 2-Hop Recall</h3>
+              </div>
+              <div class="segmented compact" id="p5-m6-metric">
+                <button type="button" class="seg-btn active" data-val="acc">Recall Accuracy</button>
+                <button type="button" class="seg-btn" data-val="mse">MSE Error</button>
+              </div>
+            </div>
+            <div id="chart-p5-m6-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-p5-m6" class="chart-svg" viewBox="0 0 600 290"></svg>
+            </div>
+            <div class="table-scroll mt-12">
+              <table id="table-p5-m6" class="data-table"></table>
+            </div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">Phase 03B Control Experiment</span>
+                <h3>M5 Track 2: Position-Blind vs. Timestamped Control</h3>
+              </div>
+              <div class="segmented compact" id="p5-m5t-metric">
+                <button type="button" class="seg-btn active" data-val="edited_acc">Edited Acc</button>
+                <button type="button" class="seg-btn" data-val="untouched_acc">Untouched Acc</button>
+                <button type="button" class="seg-btn" data-val="edited_mse">Edited MSE</button>
+              </div>
+            </div>
+            <div id="chart-p5-m5t-legend" class="chart-legend"></div>
+            <div class="svg-wrap">
+              <svg id="chart-p5-m5t" class="chart-svg" viewBox="0 0 600 290"></svg>
+            </div>
+            <div class="table-scroll mt-12">
+              <table id="table-p5-m5t" class="data-table"></table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="chart-tooltip" class="tooltip hidden" role="status" aria-live="polite"></div>
+
+  <footer class="lab-footer">
+    <span>MemoryGym Interactive Laboratory v2 &middot; 100% Offline Scientific Instrument</span>
+    <span id="footer-meta" class="mono"></span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
