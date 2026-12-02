@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 860" width="1240" height="860" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1240" height="860" fill="#FAFBFD"/>
+<text x="36" y="38" font-size="20" font-weight="700" fill="#1A2433">Regime Reactivation Under Fixed Byte Budgets: Trade-Offs, Causal Erasure, and SNR Phase Diagram</text>
+<text x="36" y="59" font-size="12.5" fill="#4A5A70">d = 8 linear-Gaussian streams (σ = 0.35, hidden transitions, 512 paired histories/condition, MPS verified vs. CPU) · Prequential excess MSE over return steps 1–8</text>
+<rect x="36" y="78" width="574" height="360" rx="8" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1.2"/>
+<rect x="630" y="78" width="574" height="360" rx="8" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1.2"/>
+<rect x="36" y="464" width="574" height="360" rx="8" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1.2"/>
+<rect x="630" y="464" width="574" height="360" rx="8" fill="#FFFFFF" stroke="#D6DEE8" stroke-width="1.2"/>
+<text x="54" y="104" font-size="14" font-weight="700" fill="#1A2433">(A) Early Return MSE vs. Persistent State Budget</text>
+<text x="54" y="121" font-size="11" fill="#4A5A70">Lower is better · Dashed ceilings: Unbounded CRP-BOCPD (4736 B) &amp; Fixed-Byte Slot Oracle</text>
+<line x1="98" y1="384.0" x2="586" y2="384.0" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="388.0" font-size="10.5" fill="#4A5A70" text-anchor="end">0.0</text>
+<line x1="98" y1="335.2" x2="586" y2="335.2" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="339.2" font-size="10.5" fill="#4A5A70" text-anchor="end">0.4</text>
+<line x1="98" y1="286.4" x2="586" y2="286.4" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="290.4" font-size="10.5" fill="#4A5A70" text-anchor="end">0.8</text>
+<line x1="98" y1="237.6" x2="586" y2="237.6" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="241.6" font-size="10.5" fill="#4A5A70" text-anchor="end">1.2</text>
+<line x1="98" y1="188.8" x2="586" y2="188.8" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="192.8" font-size="10.5" fill="#4A5A70" text-anchor="end">1.6</text>
+<line x1="98" y1="140.0" x2="586" y2="140.0" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="144.0" font-size="10.5" fill="#4A5A70" text-anchor="end">2.0</text>
+<line x1="114.5" y1="140" x2="114.5" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="114.5" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">100</text>
+<line x1="197.3" y1="140" x2="197.3" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="197.3" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">200</text>
+<line x1="280.0" y1="140" x2="280.0" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="280.0" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">300</text>
+<line x1="362.7" y1="140" x2="362.7" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="362.7" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">400</text>
+<line x1="445.4" y1="140" x2="445.4" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="445.4" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">500</text>
+<line x1="528.1" y1="140" x2="528.1" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="528.1" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">600</text>
+<line x1="98" y1="384" x2="586" y2="384" stroke="#4A5A70" stroke-width="1.2"/>
+<line x1="98" y1="140" x2="98" y2="384" stroke="#4A5A70" stroke-width="1.2"/>
+<text x="342.0" y="420" font-size="11.5" font-weight="600" fill="#1A2433" text-anchor="middle">Persistent State Budget (Bytes / History)</text>
+<text x="54" y="262.0" font-size="11.5" font-weight="600" fill="#1A2433" text-anchor="middle" transform="rotate(-90 54 262.0)">Early ABA MSE (Steps 1–8)</text>
+<line x1="98" y1="324.3" x2="586" y2="324.3" stroke="#6F42C1" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="582" y="319.3" font-size="10" font-weight="600" fill="#6F42C1" text-anchor="end">CRP-BOCPD Oracle (4736 B): 0.489</text>
+<polyline points="111.2,344.3 134.4,328.7 174.1,335.9 227.0,365.4 266.7,368.6 346.1,368.6" fill="none" stroke="#0F9D58" stroke-width="2.0" stroke-dasharray="4,3"/>
+<circle cx="111.2" cy="344.3" r="3.5" fill="#0F9D58"/>
+<circle cx="134.4" cy="328.7" r="3.5" fill="#0F9D58"/>
+<circle cx="174.1" cy="335.9" r="3.5" fill="#0F9D58"/>
+<circle cx="227.0" cy="365.4" r="3.5" fill="#0F9D58"/>
+<circle cx="266.7" cy="368.6" r="3.5" fill="#0F9D58"/>
+<circle cx="346.1" cy="368.6" r="3.5" fill="#0F9D58"/>
+<polyline points="111.2,281.3 134.4,266.6 174.1,271.3 227.0,278.1 266.7,282.0 346.1,282.1" fill="none" stroke="#1F6FEB" stroke-width="2.4"/>
+<circle cx="111.2" cy="281.3" r="4.2" fill="#1F6FEB" stroke="#FFF" stroke-width="1"/>
+<circle cx="134.4" cy="266.6" r="4.2" fill="#1F6FEB" stroke="#FFF" stroke-width="1"/>
+<circle cx="174.1" cy="271.3" r="4.2" fill="#1F6FEB" stroke="#FFF" stroke-width="1"/>
+<circle cx="227.0" cy="278.1" r="4.2" fill="#1F6FEB" stroke="#FFF" stroke-width="1"/>
+<circle cx="266.7" cy="282.0" r="4.2" fill="#1F6FEB" stroke="#FFF" stroke-width="1"/>
+<circle cx="346.1" cy="282.1" r="4.2" fill="#1F6FEB" stroke="#FFF" stroke-width="1"/>
+<polyline points="227.0,279.1 266.7,278.6 346.1,278.7" fill="none" stroke="#D9480F" stroke-width="2.0"/>
+<rect x="223.5" y="275.6" width="7" height="7" fill="#D9480F" stroke="#FFF" stroke-width="1"/>
+<rect x="263.2" y="275.1" width="7" height="7" fill="#D9480F" stroke="#FFF" stroke-width="1"/>
+<rect x="342.6" y="275.2" width="7" height="7" fill="#D9480F" stroke="#FFF" stroke-width="1"/>
+<polyline points="210.5,225.3 270.0,164.8 508.3,165.7 567.8,174.6" fill="none" stroke="#64748B" stroke-width="2.0"/>
+<polygon points="210.5,220.8 214.7,228.8 206.3,228.8" fill="#64748B"/>
+<polygon points="270.0,160.3 274.2,168.3 265.8,168.3" fill="#64748B"/>
+<polygon points="508.3,161.2 512.5,169.2 504.1,169.2" fill="#64748B"/>
+<polygon points="567.8,170.1 572.0,178.1 563.6,178.1" fill="#64748B"/>
+<polygon points="177.4,213.9 182.4,218.9 177.4,223.9 172.4,218.9" fill="#B45309" stroke="#FFF" stroke-width="1"/>
+<polygon points="184.0,228.3 189.0,233.3 184.0,238.3 179.0,233.3" fill="#B45309" stroke="#FFF" stroke-width="1"/>
+<circle cx="266.7" cy="303.0" r="5.5" fill="#0891B2" stroke="#FFF" stroke-width="1.3"/>
+<text x="275.7" y="307.0" font-size="10" font-weight="700" fill="#0891B2">Learned Router (0.664)</text>
+<rect x="398" y="202" width="184" height="104" rx="5" fill="#FFFFFF" fill-opacity="0.95" stroke="#D6DEE8" stroke-width="0.9"/>
+<circle cx="411" cy="214" r="3.8" fill="#1F6FEB"/>
+<text x="423" y="217" font-size="10" fill="#1A2433">Dormant Shrinkage</text>
+<rect x="407.5" y="226.5" width="7" height="7" fill="#D9480F"/>
+<text x="423" y="233" font-size="10" fill="#1A2433">Dormant Hard Switch</text>
+<circle cx="411" cy="246" r="3.8" fill="#0891B2"/>
+<text x="423" y="249" font-size="10" fill="#1A2433">Learned Router (284 B)</text>
+<line x1="405" y1="262" x2="417" y2="262" stroke="#0F9D58" stroke-width="2" stroke-dasharray="3,2"/>
+<text x="423" y="265" font-size="10" fill="#1A2433">Fixed-Byte Slot Oracle</text>
+<polygon points="411,274 415,282 407,282" fill="#64748B"/>
+<text x="423" y="281" font-size="10" fill="#1A2433">Sliding Window Ridge</text>
+<polygon points="411,290 415,294 411,298 407,294" fill="#B45309"/>
+<text x="423" y="297" font-size="10" fill="#1A2433">Forgetting / CUSUM Reset</text>
+<text x="648" y="104" font-size="14" font-weight="700" fill="#1A2433">(B) Pareto Frontier: Early Return Gain vs. Late-D Lock-In</text>
+<text x="648" y="121" font-size="11" fill="#4A5A70">Top-left is ideal (high CBA−ABA gain, low ABD steps 9–24 MSE) · Radius scales with bytes</text>
+<line x1="694" y1="368.1" x2="1180" y2="368.1" stroke="#E8EEF5" stroke-width="1"/>
+<text x="686" y="372.1" font-size="10.5" fill="#4A5A70" text-anchor="end">0.00</text>
+<line x1="694" y1="315.0" x2="1180" y2="315.0" stroke="#E8EEF5" stroke-width="1"/>
+<text x="686" y="319.0" font-size="10.5" fill="#4A5A70" text-anchor="end">0.20</text>
+<line x1="694" y1="262.0" x2="1180" y2="262.0" stroke="#E8EEF5" stroke-width="1"/>
+<text x="686" y="266.0" font-size="10.5" fill="#4A5A70" text-anchor="end">0.40</text>
+<line x1="694" y1="209.0" x2="1180" y2="209.0" stroke="#E8EEF5" stroke-width="1"/>
+<text x="686" y="213.0" font-size="10.5" fill="#4A5A70" text-anchor="end">0.60</text>
+<line x1="694" y1="155.9" x2="1180" y2="155.9" stroke="#E8EEF5" stroke-width="1"/>
+<text x="686" y="159.9" font-size="10.5" fill="#4A5A70" text-anchor="end">0.80</text>
+<line x1="715.6" y1="140" x2="715.6" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="715.6" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">0.10</text>
+<line x1="823.6" y1="140" x2="823.6" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="823.6" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">0.20</text>
+<line x1="931.6" y1="140" x2="931.6" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="931.6" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">0.30</text>
+<line x1="1039.6" y1="140" x2="1039.6" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="1039.6" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">0.40</text>
+<line x1="1147.6" y1="140" x2="1147.6" y2="384" stroke="#E8EEF5" stroke-width="1"/>
+<text x="1147.6" y="400" font-size="10.5" fill="#4A5A70" text-anchor="middle">0.50</text>
+<line x1="694" y1="384" x2="1180" y2="384" stroke="#4A5A70" stroke-width="1.2"/>
+<line x1="694" y1="140" x2="694" y2="384" stroke="#4A5A70" stroke-width="1.2"/>
+<text x="937.0" y="420" font-size="11.5" font-weight="600" fill="#1A2433" text-anchor="middle">ABD Late-D Lock-In MSE (Steps 9–24, lower is safer)</text>
+<text x="648" y="262.0" font-size="11.5" font-weight="600" fill="#1A2433" text-anchor="middle" transform="rotate(-90 648 262.0)">Paired Return Gain (CBA − ABA)</text>
+<line x1="694" y1="368.1" x2="1180" y2="368.1" stroke="#D6DEE8" stroke-width="1.3" stroke-dasharray="4,3"/>
+<circle cx="1002.8" cy="336.8" r="5.8" fill="#B45309" fill-opacity="0.88" stroke="#FFF" stroke-width="1.2"/>
+<text x="994.8" y="326.8" font-size="9.8" font-weight="600" fill="#B45309" text-anchor="end">Forgetting (176 B)</text>
+<circle cx="1136.7" cy="367.8" r="5.9" fill="#B45309" fill-opacity="0.88" stroke="#FFF" stroke-width="1.2"/>
+<text x="1128.7" y="357.8" font-size="9.8" font-weight="600" fill="#B45309" text-anchor="end">Reset (184 B)</text>
+<circle cx="1077.6" cy="368.1" r="7.7" fill="#64748B" fill-opacity="0.88" stroke="#FFF" stroke-width="1.2"/>
+<text x="1069.6" y="346.1" font-size="9.8" font-weight="600" fill="#64748B" text-anchor="end">Sliding W=16 (576 B)</text>
+<circle cx="843.9" cy="254.7" r="5.8" fill="#1F6FEB" fill-opacity="0.88" stroke="#FFF" stroke-width="1.2"/>
+<text x="852.9" y="258.7" font-size="9.8" font-weight="600" fill="#1F6FEB" text-anchor="start">Diag K=2 (172 B)</text>
+<circle cx="862.2" cy="240.0" r="6.3" fill="#1F6FEB" fill-opacity="0.88" stroke="#FFF" stroke-width="1.2"/>
+<text x="871.2" y="244.0" font-size="9.8" font-weight="600" fill="#1F6FEB" text-anchor="start">Shrink K=1 (236 B)</text>
+<circle cx="806.7" cy="228.5" r="6.6" fill="#1F6FEB" fill-opacity="0.88" stroke="#FFF" stroke-width="1.2"/>
+<text x="796.7" y="220.5" font-size="9.8" font-weight="600" fill="#1F6FEB" text-anchor="end">Shrink K=2 (284 B)</text>
+<circle cx="892.1" cy="222.3" r="6.6" fill="#D9480F" fill-opacity="0.88" stroke="#FFF" stroke-width="1.2"/>
+<text x="901.1" y="218.3" font-size="9.8" font-weight="600" fill="#D9480F" text-anchor="start">Hard K=2 (284 B)</text>
+<circle cx="791.6" cy="228.2" r="7.0" fill="#1F6FEB" fill-opacity="0.88" stroke="#FFF" stroke-width="1.2"/>
+<text x="781.6" y="242.2" font-size="9.8" font-weight="600" fill="#1F6FEB" text-anchor="end">Shrink K=4 (380 B)</text>
+<circle cx="749.3" cy="167.3" r="6.6" fill="#0891B2" fill-opacity="0.88" stroke="#FFF" stroke-width="1.2"/>
+<text x="759.3" y="159.3" font-size="9.8" font-weight="600" fill="#0891B2" text-anchor="start">Learned Router (284 B)</text>
+<circle cx="741.1" cy="168.1" r="9.2" fill="#6F42C1" fill-opacity="0.88" stroke="#FFF" stroke-width="1.2"/>
+<text x="751.1" y="182.1" font-size="9.8" font-weight="600" fill="#6F42C1" text-anchor="start">CRP-BOCPD (4736 B)</text>
+<text x="54" y="490" font-size="14" font-weight="700" fill="#1A2433">(C) Causal Slot-Erasure Proof &amp; B-Adaptation Coverage</text>
+<text x="54" y="507" font-size="11" fill="#4A5A70">Deleting ONLY slot A at t₂ eliminates the ABA return gain back to CBA level</text>
+<line x1="98" y1="758.0" x2="586" y2="758.0" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="762.0" font-size="10.5" fill="#4A5A70" text-anchor="end">0.0</text>
+<line x1="98" y1="713.9" x2="586" y2="713.9" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="717.9" font-size="10.5" fill="#4A5A70" text-anchor="end">0.3</text>
+<line x1="98" y1="669.7" x2="586" y2="669.7" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="673.7" font-size="10.5" fill="#4A5A70" text-anchor="end">0.6</text>
+<line x1="98" y1="625.6" x2="586" y2="625.6" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="629.6" font-size="10.5" fill="#4A5A70" text-anchor="end">0.9</text>
+<line x1="98" y1="581.5" x2="586" y2="581.5" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="585.5" font-size="10.5" fill="#4A5A70" text-anchor="end">1.2</text>
+<line x1="98" y1="537.4" x2="586" y2="537.4" stroke="#E8EEF5" stroke-width="1"/>
+<text x="90" y="541.4" font-size="10.5" fill="#4A5A70" text-anchor="end">1.5</text>
+<line x1="98" y1="758" x2="586" y2="758" stroke="#4A5A70" stroke-width="1.2"/>
+<line x1="98" y1="530" x2="98" y2="758" stroke="#4A5A70" stroke-width="1.2"/>
+<text x="54" y="644.0" font-size="11.5" font-weight="600" fill="#1A2433" text-anchor="middle" transform="rotate(-90 54 644.0)">Early Phase-3 MSE (Steps 1–8)</text>
+<rect x="111.8" y="622.2" width="22.0" height="135.8" rx="2" fill="#1F6FEB" fill-opacity="0.9"/>
+<rect x="135.8" y="578.1" width="22.0" height="179.9" rx="2" fill="#E11D48" fill-opacity="0.9"/>
+<rect x="159.8" y="559.3" width="22.0" height="198.7" rx="2" fill="#64748B" fill-opacity="0.9"/>
+<text x="146.8" y="553.3" font-size="9.5" font-weight="600" fill="#0F9D58" text-anchor="middle">B-cov 55%</text>
+<text x="146.8" y="774" font-size="10.2" font-weight="600" fill="#1A2433" text-anchor="middle">Diag K=2</text>
+<text x="146.8" y="788" font-size="9.5" fill="#4A5A70" text-anchor="middle">172 B</text>
+<rect x="209.4" y="630.3" width="22.0" height="127.7" rx="2" fill="#1F6FEB" fill-opacity="0.9"/>
+<rect x="233.4" y="569.9" width="22.0" height="188.1" rx="2" fill="#E11D48" fill-opacity="0.9"/>
+<rect x="257.4" y="559.3" width="22.0" height="198.7" rx="2" fill="#64748B" fill-opacity="0.9"/>
+<text x="244.4" y="553.3" font-size="9.5" font-weight="600" fill="#0F9D58" text-anchor="middle">B-cov 85%</text>
+<text x="244.4" y="774" font-size="10.2" font-weight="600" fill="#1A2433" text-anchor="middle">Shrink K=1</text>
+<text x="244.4" y="788" font-size="9.5" fill="#4A5A70" text-anchor="middle">236 B</text>
+<rect x="307.0" y="635.0" width="22.0" height="123.0" rx="2" fill="#1F6FEB" fill-opacity="0.9"/>
+<rect x="331.0" y="570.2" width="22.0" height="187.8" rx="2" fill="#E11D48" fill-opacity="0.9"/>
+<rect x="355.0" y="557.6" width="22.0" height="200.4" rx="2" fill="#64748B" fill-opacity="0.9"/>
+<text x="342.0" y="551.6" font-size="9.5" font-weight="600" fill="#0F9D58" text-anchor="middle">B-cov 85%</text>
+<text x="342.0" y="774" font-size="10.2" font-weight="600" fill="#1A2433" text-anchor="middle">Shrink K=2</text>
+<text x="342.0" y="788" font-size="9.5" fill="#4A5A70" text-anchor="middle">284 B</text>
+<rect x="404.6" y="660.3" width="22.0" height="97.7" rx="2" fill="#1F6FEB" fill-opacity="0.9"/>
+<rect x="428.6" y="572.8" width="22.0" height="185.2" rx="2" fill="#E11D48" fill-opacity="0.9"/>
+<rect x="452.6" y="549.0" width="22.0" height="209.0" rx="2" fill="#64748B" fill-opacity="0.9"/>
+<text x="439.6" y="543.0" font-size="9.5" font-weight="600" fill="#0F9D58" text-anchor="middle">B-cov 85%</text>
+<text x="439.6" y="774" font-size="10.2" font-weight="600" fill="#1A2433" text-anchor="middle">Learned</text>
+<text x="439.6" y="788" font-size="9.5" fill="#4A5A70" text-anchor="middle">284 B</text>
+<rect x="502.2" y="635.1" width="22.0" height="122.9" rx="2" fill="#1F6FEB" fill-opacity="0.9"/>
+<rect x="526.2" y="570.2" width="22.0" height="187.8" rx="2" fill="#E11D48" fill-opacity="0.9"/>
+<rect x="550.2" y="557.6" width="22.0" height="200.4" rx="2" fill="#64748B" fill-opacity="0.9"/>
+<text x="537.2" y="551.6" font-size="9.5" font-weight="600" fill="#0F9D58" text-anchor="middle">B-cov 85%</text>
+<text x="537.2" y="774" font-size="10.2" font-weight="600" fill="#1A2433" text-anchor="middle">Shrink K=4</text>
+<text x="537.2" y="788" font-size="9.5" fill="#4A5A70" text-anchor="middle">380 B</text>
+<rect x="118" y="802" width="11" height="11" rx="2" fill="#1F6FEB"/>
+<text x="134" y="811" font-size="10.2" fill="#1A2433">ABA (Intact Bank)</text>
+<rect x="273" y="802" width="11" height="11" rx="2" fill="#E11D48"/>
+<text x="289" y="811" font-size="10.2" fill="#1A2433">ABA (Slot A Erased at t₂)</text>
+<rect x="428" y="802" width="11" height="11" rx="2" fill="#64748B"/>
+<text x="444" y="811" font-size="10.2" fill="#1A2433">CBA (No Prior A)</text>
+<text x="648" y="490" font-size="14" font-weight="700" fill="#1A2433">(D) SNR Phase Diagram (δ / σ at Fixed 284 B Budget)</text>
+<text x="648" y="507" font-size="11" fill="#4A5A70">Hard switch locks in on novel D as δ/σ grows; prior shrinkage tracks D &amp; preserves frozen slot A</text>
+<line x1="692" y1="758.0" x2="1180" y2="758.0" stroke="#E8EEF5" stroke-width="1"/>
+<text x="684" y="762.0" font-size="10.5" fill="#4A5A70" text-anchor="end">0.00</text>
+<line x1="692" y1="706.1" x2="1180" y2="706.1" stroke="#E8EEF5" stroke-width="1"/>
+<text x="684" y="710.1" font-size="10.5" fill="#4A5A70" text-anchor="end">0.15</text>
+<line x1="692" y1="654.3" x2="1180" y2="654.3" stroke="#E8EEF5" stroke-width="1"/>
+<text x="684" y="658.3" font-size="10.5" fill="#4A5A70" text-anchor="end">0.30</text>
+<line x1="692" y1="602.4" x2="1180" y2="602.4" stroke="#E8EEF5" stroke-width="1"/>
+<text x="684" y="606.4" font-size="10.5" fill="#4A5A70" text-anchor="end">0.45</text>
+<line x1="692" y1="550.6" x2="1180" y2="550.6" stroke="#E8EEF5" stroke-width="1"/>
+<text x="684" y="554.6" font-size="10.5" fill="#4A5A70" text-anchor="end">0.60</text>
+<line x1="732.7" y1="530" x2="732.7" y2="758" stroke="#E8EEF5" stroke-width="1"/>
+<text x="732.7" y="774" font-size="10.5" font-weight="600" fill="#1A2433" text-anchor="middle">δ/σ = 0.5</text>
+<text x="732.7" y="788" font-size="9.5" fill="#4A5A70" text-anchor="middle">8-step KL = 1 nats</text>
+<line x1="868.2" y1="530" x2="868.2" y2="758" stroke="#E8EEF5" stroke-width="1"/>
+<text x="868.2" y="774" font-size="10.5" font-weight="600" fill="#1A2433" text-anchor="middle">δ/σ = 1.0</text>
+<text x="868.2" y="788" font-size="9.5" fill="#4A5A70" text-anchor="middle">8-step KL = 4 nats</text>
+<line x1="1139.3" y1="530" x2="1139.3" y2="758" stroke="#E8EEF5" stroke-width="1"/>
+<text x="1139.3" y="774" font-size="10.5" font-weight="600" fill="#1A2433" text-anchor="middle">δ/σ = 2.0</text>
+<text x="1139.3" y="788" font-size="9.5" fill="#4A5A70" text-anchor="middle">8-step KL = 16 nats</text>
+<line x1="692" y1="758" x2="1180" y2="758" stroke="#4A5A70" stroke-width="1.2"/>
+<line x1="692" y1="530" x2="692" y2="758" stroke="#4A5A70" stroke-width="1.2"/>
+<text x="648" y="644.0" font-size="11.5" font-weight="600" fill="#1A2433" text-anchor="middle" transform="rotate(-90 648 644.0)">MSE (Steps 9–24 Lock-In / Post-D Slot A)</text>
+<polyline points="732.7,719.8 868.2,688.9 1139.3,557.7" fill="none" stroke="#D9480F" stroke-width="2.3"/>
+<circle cx="732.7" cy="719.8" r="4.0" fill="#D9480F" stroke="#FFF" stroke-width="1"/>
+<circle cx="868.2" cy="688.9" r="4.0" fill="#D9480F" stroke="#FFF" stroke-width="1"/>
+<circle cx="1139.3" cy="557.7" r="4.0" fill="#D9480F" stroke="#FFF" stroke-width="1"/>
+<polyline points="732.7,713.8 868.2,704.5 1139.3,652.9" fill="none" stroke="#1F6FEB" stroke-width="2.3"/>
+<circle cx="732.7" cy="713.8" r="4.0" fill="#1F6FEB" stroke="#FFF" stroke-width="1"/>
+<circle cx="868.2" cy="704.5" r="4.0" fill="#1F6FEB" stroke="#FFF" stroke-width="1"/>
+<circle cx="1139.3" cy="652.9" r="4.0" fill="#1F6FEB" stroke="#FFF" stroke-width="1"/>
+<polyline points="732.7,707.3 868.2,675.5 1139.3,618.7" fill="none" stroke="#B45309" stroke-width="2.3" stroke-dasharray="5,3"/>
+<circle cx="732.7" cy="707.3" r="4.0" fill="#B45309" stroke="#FFF" stroke-width="1"/>
+<circle cx="868.2" cy="675.5" r="4.0" fill="#B45309" stroke="#FFF" stroke-width="1"/>
+<circle cx="1139.3" cy="618.7" r="4.0" fill="#B45309" stroke="#FFF" stroke-width="1"/>
+<polyline points="732.7,729.3 868.2,725.6 1139.3,719.1" fill="none" stroke="#0F9D58" stroke-width="2.3" stroke-dasharray="5,3"/>
+<circle cx="732.7" cy="729.3" r="4.0" fill="#0F9D58" stroke="#FFF" stroke-width="1"/>
+<circle cx="868.2" cy="725.6" r="4.0" fill="#0F9D58" stroke="#FFF" stroke-width="1"/>
+<circle cx="1139.3" cy="719.1" r="4.0" fill="#0F9D58" stroke="#FFF" stroke-width="1"/>
+<polyline points="732.7,736.1 868.2,715.3 1139.3,651.1" fill="none" stroke="#6F42C1" stroke-width="2.3" stroke-dasharray="2,3"/>
+<circle cx="732.7" cy="736.1" r="4.0" fill="#6F42C1" stroke="#FFF" stroke-width="1"/>
+<circle cx="868.2" cy="715.3" r="4.0" fill="#6F42C1" stroke="#FFF" stroke-width="1"/>
+<circle cx="1139.3" cy="651.1" r="4.0" fill="#6F42C1" stroke="#FFF" stroke-width="1"/>
+<rect x="700" y="536" width="222" height="90" rx="5" fill="#FFFFFF" fill-opacity="0.94" stroke="#D6DEE8" stroke-width="0.9"/>
+<line x1="708" y1="549" x2="726" y2="549" stroke="#D9480F" stroke-width="2.2"/>
+<text x="732" y="552" font-size="9.8" fill="#1A2433">Hard Switch: ABD Late Lock-In</text>
+<line x1="708" y1="565" x2="726" y2="565" stroke="#1F6FEB" stroke-width="2.2"/>
+<text x="732" y="568" font-size="9.8" fill="#1A2433">Prior Shrink: ABD Late Lock-In</text>
+<line x1="708" y1="581" x2="726" y2="581" stroke="#B45309" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="732" y="584" font-size="9.8" fill="#1A2433">Mutable Slot: Post-D Slot-A MSE</text>
+<line x1="708" y1="597" x2="726" y2="597" stroke="#0F9D58" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="732" y="600" font-size="9.8" fill="#1A2433">Frozen Slot: Post-D Slot-A MSE</text>
+<line x1="708" y1="613" x2="726" y2="613" stroke="#6F42C1" stroke-width="2.2" stroke-dasharray="2,3"/>
+<text x="732" y="616" font-size="9.8" fill="#1A2433">CRP-BOCPD: ABD Late Lock-In</text>
+</svg>
