@@ -18,6 +18,7 @@ The mathematical results instantiate standard state equivalence, counting, entro
 | [Revision and learned routing](REVISION_AND_ROUTING.md) | Sparse-deletion lower bound, shared-store routing, continuous messages, and packed component parity | [Revision](../../memory_gym/experiments/graph_revision.py) · [Routing](../../memory_gym/experiments/learned_routing.py) · [Continuous](../../memory_gym/experiments/continuous_routing.py) · [Lean](../../proofs/GraphRevision.lean) | [Revision MPS](../../memory_gym/results/graph_revision_mps.json) · [Routing MPS](../../memory_gym/results/learned_routing_mps.json) · [Continuous MPS](../../memory_gym/results/continuous_routing_mps.json) |
 | [Parity workloads](PARITY_WORKLOAD.md) | Exact reads with deletions, reinsertion, and changes in edit/read order | [Runner](../../memory_gym/experiments/parity_workload.py) | [MPS](../../memory_gym/results/parity_workload_mps.json) |
 | [Regime reactivation](REGIME_REACTIVATION.md) | Fixed-byte dormant banks, surgical slot erasure, SNR lock-in phase diagram, learned routing, and subspace eviction | [Runner](../../memory_gym/experiments/regime_reactivation.py) | [MPS](../../memory_gym/results/regime_reactivation_mps.json) |
+| [Relearning-cost allocation](RELEARNING_COST.md) | Falsifiable relearning-cost reversal, causal identifiability double-reversal, forked 3-step controls, router OOD audit, and FP16/packed compression sweep | [Runner](../../memory_gym/experiments/relearning_study.py) | [MPS](../../memory_gym/results/relearning_study_mps.json) |
 
 ## Run the checks
 
@@ -59,6 +60,9 @@ python -m memory_gym.experiments.parity_workload --device "$DEVICE" --verify-cpu
 python -m memory_gym.experiments.regime_reactivation --device "$DEVICE" --verify-cpu \
   --output audit-output/regime_reactivation.json \
   --figure audit-output/regime_reactivation_tradeoff.svg
+python -m memory_gym.experiments.relearning_study --device "$DEVICE" --verify-cpu \
+  --output audit-output/relearning_study.json \
+  --figure audit-output/relearning_cost_reversal.svg
 ```
 
 Use each module’s `--help` for smaller configurations. For the v2 suite, run `memory-gym-bench --device cpu --quick --output-dir audit-output/v2`. The dashboard reads the checked-in v2 data by default.
@@ -70,3 +74,4 @@ Use each module’s `--help` for smaller configurations. For the v2 suite, run `
 - The graph-revision bound covers exact connectivity under idempotent set deletion and the stated finite state model. The independently erased shortcut fixture and the complete compiler with raw-edge deletion are separate interventions.
 - The learned router imitates a deterministic jump-selection rule on a supplied relation bank. The packed component-parity reader is a separate end-to-end reference.
 - In the regime-reactivation study, `CRP-BOCPD` is the unbounded causal Bayes filter ceiling, whereas `Slot Oracle` is a non-causal diagnostic given $t_2$ to separate eviction loss from routing lag. Per-history dynamic state bytes and shared static router weights are accounted separately.
+- In the relearning-cost study, supplied-ID evaluation (`obs_g1` vs. `obs_g2`) isolates pure post-retrieval relearning cost against analytical Wishart posteriors, whereas hidden-transition causal evaluation exposes the identifiability–relearning duality where dropping high-$\lambda$ coordinates harms LLR slot addressing; physical `torch.float16` slots (`29 B/slot`) are verified via live `untyped_storage().nbytes()`.
