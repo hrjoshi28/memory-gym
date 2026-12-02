@@ -29,7 +29,7 @@ Exact-key slots have zero hit probability for a fresh draw under the continuous 
 ## Experimental controls
 
 - **Early commitment.** After 12 writes, robust fits produce five evidence summaries per family. The selector picks one family and the writer keeps its coefficients, inverse covariance, and eight exact-key slots. The remaining writes update that fit and replace low-residual slots. Fixed-family, mean-Huber, median residual, soft-inlier, and three-fold cross-validation selectors use the same writer. A tighter Huber fit with ten iterations and selection by median residual is a stronger prefix control. It changes the scoring computation and uses the same committed writer.
-- **Learned commitment.** A 611-parameter MLP learns to route using the same default evidence. During offline training, the complete observed stream runs once through each hard route. The MLP minimizes expected counterfactual query MSE, once with only fresh predictions and once with 75% weight on exception recall. Training uses task targets and exceptions flagged by the evaluator, with no family-ID supervision. Deployment uses the hard choice, raw writes, and fixed follow-on updates. Only the router is trained by gradient descent. The per-history state is 241 B including the one-byte family tag. The 2,444 B of learned parameters are shared over histories and accounted for separately.
+- **Matched learned commitment.** A 611-parameter MLP learns to route from each prefix fit separately. The default and tight fits are crossed with learned and preset selection. The two evidence settings share the training and evaluation histories, objectives, and writer initialization. During offline training, the complete observed stream runs once through each hard route. The MLP minimizes expected counterfactual query MSE, once with only fresh predictions and once with 75% weight on exception recall. Training uses task targets and exceptions flagged by the evaluator, with no family-ID supervision. Deployment uses the hard choice, raw writes, and fixed follow-on updates. Only the router is trained by gradient descent. The per-history state is 241 B including the one-byte family tag. The 2,444 B of learned parameters are shared over histories and accounted for separately.
 - **Deferred commitment.** A writer keeps three online fits and one rolling score per fit, using 252 B. Scores after the common prefix reward inlier predictions made before each observation updates the candidate. Both late readers consume the same frozen state. One reads from the top-scoring family. The other mixes fitted predictions with a softmax over the scores at temperature 1. The softmax operates on heuristic inlier scores. This state gives up raw exception records. [Dawid, *The Prequential Approach*](https://doi.org/10.2307/2981683)
 - **Controls.** A 240 B FIFO cache and a 640 B full archive fit the same public library at read time and return exact-key values for retained records. The tagged writer uses the correct family and the ordinary 241 B compiled state. The full archive sits outside the cap. The tagged writer has privileged information.
 
@@ -39,14 +39,17 @@ Training uses 6,144 histories and independent evaluation uses 2,048 histories pe
 
 ## Apple MPS results
 
-At **25% exceptions**, the fixed-family writers had fresh-key MSE between 0.944 and 1.165. Learned fresh-only routing improved on the mean-Huber selector, while the tighter robust selector beat the learned router on both error metrics. The fresh-only router produced new-key MSE from 0.293 to 0.299 over three training seeds, compared with 0.204 for tighter median selection. This narrows the learning claim. The tested gate learned to choose, and the strong preset statistic gave a better choice with these evidence inputs and this training objective.
+At **25% exceptions**, the earlier comparison between tighter median and the default-evidence learned router changed both the prefix fit and the selector. With matched tight evidence, fresh-only learning reduces fresh MSE from 0.204 to 0.201 and exception MSE from 0.063 to 0.059 in the primary run. The paired intervals for learned minus median are $[-0.0150, 0.0085]$ and $[-0.0087, 0.0010]$, respectively. Both include zero at all three initialization seeds. Fresh MSE across those seeds was 0.293–0.299 with default evidence and 0.199–0.204 with tight evidence. The matched control changes the interpretation of the original comparison.
 
 | Method at 25% exceptions | Persistent bytes | Family accuracy | Fresh-key MSE | Exception recall MSE |
 | --- | ---: | ---: | ---: | ---: |
 | Early · mean Huber | 241 | 77.6% | 0.523 | 0.156 |
 | Early · soft inlier score | 241 | 87.5% | 0.279 | 0.075 |
-| Early · learned fresh-only router | 241 | 86.1% | 0.293 | 0.085 |
+| Early · default fit, median score | 241 | 84.7% | 0.319 | 0.091 |
+| Early · default fit, learned fresh-only router | 241 | 86.1% | 0.293 | 0.085 |
 | Early · tighter fit, median score | 241 | 91.6% | 0.204 | 0.063 |
+| Early · tighter fit, soft inlier score | 241 | 90.8% | 0.209 | 0.060 |
+| Early · tighter fit, learned fresh-only router | 241 | 91.0% | 0.201 | 0.059 |
 | Deferred · select best rule | 252 | 95.2% | 0.153 | 8.398 |
 | Deferred · mix rules from the same state | 252 | — | 0.126 | 8.373 |
 | FIFO · 12 records | 240 | 93.1% | 0.275 | 5.752 |
@@ -55,9 +58,9 @@ At **25% exceptions**, the fixed-family writers had fresh-key MSE between 0.944 
 
 The late hard choice reduced the exact population wrong-family term from 0.080 to 0.045 compared with the tighter early median selector, and the fitting term fell from 0.124 to 0.109. Holding candidates longer improved prediction, and dedicating the budget to competing rules made recall much worse. That intervention changes both when the writer commits and what it can store. It demonstrates an allocation trade-off under one cap. The hard and mixture readers isolate the effect of reading the same retained state. Mixing reduced fresh-key MSE from 0.153 to 0.126 at 25% exceptions and from 1.208 to 0.833 at 50%. The paired 95% interval for mixture minus hard MSE at 25% was [-0.037, -0.019].
 
-At **50% exceptions**, the tagged writer still incurred 0.800 empirical fresh MSE. Its exact population error of 0.804 is entirely fitting error. Knowing the family leaves the task of extracting coefficients from corrupted writes. Raising the learned training objective's recall weight did lower its exception MSE at 50%, from 2.277 to 2.059 in the primary run, at the cost of worsening fresh MSE from 1.554 to 1.723. This trade-off was present for the two other router seeds. At 25% exceptions, mixed-objective training worsened both metrics.
+At **50% exceptions**, the tight-evidence learned route improves fresh MSE against tight median (1.269 versus 1.423, paired interval $[-0.182,-0.126]$) and worsens exception MSE (2.428 versus 2.322). Tight soft-inlier scoring reaches 1.220 fresh MSE, with 2.481 exception MSE. The tight-evidence router trained for recall reaches 2.038 exception MSE at 1.672 fresh MSE. These trade-offs persist across the three router seeds on the same held-out histories. At 25% exceptions, the recall-weighted tight router worsens both metrics relative to the fresh-only tight router. The tagged writer at 50% exceptions incurs 0.800 fresh MSE, so family identification alone leaves a substantial estimation problem.
 
-The archived capacity experiment was independently repeated in the new checkout. It reproduced the two packed integer tables and saved M4 error means exactly on MPS. The new study also trains on MPS with CPU fallback disabled, then reevaluates the frozen MPS routers and baselines on CPU. CPU and MPS family accuracies agree exactly, and the maximum difference among mean error metrics is below $4\times10^{-8}$. [Saved MPS results](../../memory_gym/results/structure_discovery_mps.json)
+The primary run trains on MPS with CPU fallback disabled, then reevaluates the frozen routers and baselines on CPU. CPU and MPS family accuracies agree exactly, and the maximum difference among mean error metrics is below $4\times10^{-8}$. Paired intervals measure evaluation-batch uncertainty conditional on a trained router. The repeated initializations share the held-out histories and the public feature library. [Primary MPS results](../../memory_gym/results/structure_discovery_mps.json) · [Seed 1859](../../memory_gym/results/structure_discovery_seed1859_mps.json) · [Seed 1861](../../memory_gym/results/structure_discovery_seed1861_mps.json)
 
 ## Follow-up controls
 
@@ -72,7 +75,7 @@ export PYTORCH_ENABLE_MPS_FALLBACK=0 OMP_NUM_THREADS=1
 python -m memory_gym.experiments.structure_discovery --verify-cpu \
   --output audit-output/structure_discovery_mps.json
 python -m memory_gym.experiments.structure_discovery --router-seed 1859 \
-  --output /tmp/memory-gym-structure-1859.json
+  --output audit-output/structure_discovery_seed1859.json
 python -m memory_gym.experiments.structure_discovery --router-seed 1861 \
-  --output /tmp/memory-gym-structure-1861.json
+  --output audit-output/structure_discovery_seed1861.json
 ```

@@ -86,6 +86,23 @@ def _training_choices(device):
     return torch.cat(gaps), torch.cat(legal), torch.cat(labels)
 
 
+def _fit_truth_table(cell, device):
+    running = torch.tensor((0, 0, 1, 1), device=device)
+    edge = torch.tensor((0, 1, 0, 1), device=device)
+    labels = (running ^ edge).float()
+    optimizer = torch.optim.Adam(cell.parameters(), lr=0.04)
+    for _ in range(160):
+        cell_loss = F.binary_cross_entropy_with_logits(cell(running, edge), labels)
+        optimizer.zero_grad(set_to_none=True)
+        cell_loss.backward()
+        optimizer.step()
+    with torch.no_grad():
+        truth_table = (cell(running, edge) > 0).long()
+        if not torch.equal(truth_table, labels.long()):
+            raise AssertionError("The shared learned message cell failed its binary truth table.")
+    return truth_table
+
+
 def train(device, *, initialization_seed):
     torch.manual_seed(initialization_seed)
     router = JumpRouter().to(device)
@@ -104,21 +121,9 @@ def train(device, *, initialization_seed):
             router_loss.backward()
             optimizer.step()
 
-    running = torch.tensor((0, 0, 1, 1), device=device)
-    edge = torch.tensor((0, 1, 0, 1), device=device)
-    labels = (running ^ edge).float()
-    optimizer = torch.optim.Adam(cell.parameters(), lr=0.04)
-    for _ in range(160):
-        cell_loss = F.binary_cross_entropy_with_logits(cell(running, edge), labels)
-        optimizer.zero_grad(set_to_none=True)
-        cell_loss.backward()
-        optimizer.step()
-
+    truth_table = _fit_truth_table(cell, device)
     with torch.no_grad():
         train_accuracy = (router(gaps, lengths).masked_fill(~legal, -torch.inf).argmax(-1) == target).float().mean()
-        truth_table = (cell(running, edge) > 0).long()
-        if not torch.equal(truth_table, labels.long()):
-            raise AssertionError("The shared learned message cell failed its binary truth table.")
     return router.eval(), cell.eval(), {
         "initialization_seed": initialization_seed,
         "training_histories": 32 * TRAIN_BATCHES,
@@ -149,14 +154,14 @@ def _step_limit(episode, policy, kind, budget):
 
 
 @torch.no_grad()
-def _trace(episode, policy, router, cell, checkpoints):
+def _trace(episode, policy, router, cell, checkpoints, *, continuous=False):
     """Record budget cutoffs along one trajectory with no anchor-bit input."""
     device = episode.jump_targets.device
     position = episode.target.clone()
     rows = torch.arange(len(position), device=device)[:, None]
     lengths = torch.tensor(JUMP_LENGTHS, device=device)
     delta = episode.depth[rows, position].long() - episode.depth[rows, episode.anchor].long()
-    accumulator = torch.zeros_like(position)
+    accumulator = torch.zeros_like(position, dtype=torch.float32 if continuous else position.dtype)
     depths, metadata, parity_width = _costs(episode, policy)
     alive = torch.ones_like(position, dtype=torch.bool)
     contacts = torch.zeros_like(position)
@@ -192,8 +197,9 @@ def _trace(episode, policy, router, cell, checkpoints):
             parity = episode.jump_parities[rows, position, choice]
         advanced = active & (destination >= 0)
         alive = alive & (~active | advanced)
-        new_bits = (cell(accumulator, parity) > 0).long()
-        accumulator = torch.where(advanced, new_bits, accumulator)
+        logits = cell(accumulator, parity)
+        message = logits.sigmoid() if continuous else (logits > 0).long()
+        accumulator = torch.where(advanced, message, accumulator)
         position = torch.where(advanced, destination, position)
         delta = torch.where(advanced, delta - hop, delta)
         contacts += advanced

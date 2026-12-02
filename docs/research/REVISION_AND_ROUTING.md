@@ -2,7 +2,9 @@
 
 The late-anchor studies separated what a writer preserves from what its reader can reach. These two studies ask what the same state must retain to support future edits, and what a learned scheduler adds when every reader receives the same prepared facts.
 
-## Graph revision changes the necessary state
+## The deletion interface changes the necessary state
+
+With idempotent set deletion, an exact reader that supports arbitrary absent-edge delete requests needs at least $n^2$ bits on the construction below. For ordinary additive graph streams, randomized linear sketches recover a final spanning forest in $\widetilde O(n)$ space with high probability. A signed update to a sketch has known weight. An idempotent deletion request needs to determine whether it has an effect. The common-suffix proof uses both present and absent deletes, so it supplies no lower bound for the promised-present interface. The comparison also changes the correctness requirement from exact to high-probability recovery. [Ahn, Guha, and McGregor, Theorem 3.1](https://people.cs.umass.edu/~mcgregor/papers/12-dynamic.pdf)
 
 Take two $n$-vertex sets and a public hub connected to all $2n$ vertices. The prefix includes one independent bit for each possible edge between the sets. The hub makes initial connectivity identical for every one of the $2^{n^2}$ optional-edge assignments. Prefix records have fixed positions and length.
 
@@ -16,7 +18,7 @@ $$
 H(X\mid S)\le \sum_i H(X_i\mid S)\le\sum_i h_2(e_i)\le n^2 h_2(\epsilon).
 $$
 
-Since a $B$-bit state provides at most $B$ bits about $X$, the same protocol gives $B\ge n^2[1-h_2(\epsilon)]$. Independent public random coins can be conditioned on. This is an analytic entropy argument for the specified distribution and loss. The exact quadratic bound uses idempotent set deletion, including requests for absent edges. Linear-sketch algorithms for standard dynamic graph streams use a different update model. [Ahn, Guha, and McGregor](https://people.cs.umass.edu/~mcgregor/papers/12-dynamic.pdf)
+Since a $B$-bit state provides at most $B$ bits about $X$, the same protocol gives $B\ge n^2[1-h_2(\epsilon)]$. Independent public random coins can be conditioned on. This one-way Index argument gives a benchmark-specific lower bound for the specified distribution and loss.
 
 ### Measured revision behavior
 
@@ -55,6 +57,12 @@ This fixture independently erases compiled shortcuts while keeping every one-hop
 
 The learned router and longest-jump rule each scored **75%** using at most 22 logical bytes. A reader that inspected the candidate continuations scored **100%** in two contacts using 38 logical bytes. This demonstrates the value of additional access in a controlled state. Under a byte-only budget of 38 B an extra sequential contact is also available, so the result establishes a two-contact limitation.
 
+### Continuous composition with the same route
+
+A separate control keeps the relation bank and route fixed while replacing the hard reset with a sigmoid state after every hop. The incoming parity remains binary and the late anchor flips the final probability when its bit is one. We compare the hard truth-table-trained cell, that same cell with continuous feedback, and a copy fine-tuned end to end through up to six contacts without teacher forcing. Training uses every binary sequence of length six and supervises each prefix. Only the final probability is thresholded for accuracy.
+
+Across 128-node chains and random branching trees, at full and half retention, each continuous cell made zero classification errors on 46,622 reached route-query cases. At distance 48 on fully retained chains, the local route takes 48 contacts and the dyadic route takes six. The frozen continuous cell's Brier error is about $6.3\times10^{-7}$ for both routes. Unrolled training reduces it to about $1.8\times10^{-9}$. Unreached pairs contribute chance accuracy under the paired protocol. Strict MPS and CPU reevaluation agree on counts. The result isolates continuous scalar composition on clean parity contacts. Soft routing, bundled messages, and learned storage remain open. [Runner](../../memory_gym/experiments/continuous_routing.py) · [MPS results](../../memory_gym/results/continuous_routing_mps.json)
+
 ## What these results establish
 
 The revision result is a storage lower bound for a specified edit/query interface. The learning result shows that supervised shortcut dispatch generalizes across shapes in the supplied jump library. The deterministic policy captures the measured gains, and both policies hit the same informational limit on the paired trap. A broader learning claim would require a task where access to useful continuation evidence and the decision about what to keep both vary, with strong hand-designed routes and exact solvers on the same resources.
@@ -74,6 +82,8 @@ python -m memory_gym.experiments.graph_revision --device mps --verify-cpu \
   --seed-count 32 --batch-size 64 --output audit-output/graph_revision_mps.json
 python -m memory_gym.experiments.learned_routing --device mps --verify-cpu \
   --output audit-output/learned_routing_mps.json
+python -m memory_gym.experiments.continuous_routing --device mps --verify-cpu \
+  --output audit-output/continuous_routing_mps.json
 ```
 
 The routing command accepts `--initialization-seed 326` or `--initialization-seed 328` for the two repeats.

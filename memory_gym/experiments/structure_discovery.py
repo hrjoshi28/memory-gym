@@ -33,6 +33,12 @@ FAMILIES = len(FAMILY_NAMES)
 WORLD_FRACTIONS = (0.0, 0.25, 0.50)
 TRAIN_FRACTIONS = (0.125, 0.25, 0.375, 0.50)
 OBJECTIVES = {"learned_predict": 0.0, "learned_mixed": 0.75}
+TIGHT_FIT = {"iterations": 10, "threshold": 0.15}
+ROUTER_CONDITIONS = {
+    f"{name}{suffix}": (evidence, mix)
+    for suffix, evidence in (("", "default"), ("_tight", "tight"))
+    for name, mix in OBJECTIVES.items()
+}
 BASELINE = "prefix_soft_inliers"
 MIXTURE = "deferred_mixture_reader"
 BUDGET = 256
@@ -111,25 +117,33 @@ def _episode(seed, batch, fraction, device):
     ).to(device)
 
 
+def _prefix_fits(x, y):
+    weights, evidence = fit_candidate_rules(x, y)
+    _, tight_evidence = fit_candidate_rules(x, y, **TIGHT_FIT)
+    return weights, {"default": evidence, "tight": tight_evidence}
+
+
 def train_routers(device, batch_count, batch_size, epochs, router_seed):
-    features, clean, recall = [], [], []
+    features, clean, recall = defaultdict(list), [], []
     # These branches produce task-supervision targets offline. The deployed
     # writer keeps only the chosen branch and receives raw writes alone.
     with torch.no_grad():
         for i in range(batch_count):
             episode = _episode(41000 + i, batch_size, TRAIN_FRACTIONS[i % len(TRAIN_FRACTIONS)], device)
-            weights, evidence = fit_candidate_rules(episode.write_x[:, :PREFIX], episode.write_y[:, :PREFIX])
+            weights, evidence = _prefix_fits(episode.write_x[:, :PREFIX], episode.write_y[:, :PREFIX])
             clean_loss, recall_loss = _counterfactuals(episode, weights)
-            features.append(evidence)
+            for name, stats in evidence.items():
+                features[name].append(stats)
             clean.append(clean_loss)
             recall.append(recall_loss)
-    features = torch.cat(features)
+    features = {name: torch.cat(batches) for name, batches in features.items()}
     clean = torch.cat(clean)
     recall = torch.cat(recall)
 
     routers = {}
     training = {}
-    for name, mix in OBJECTIVES.items():
+    for name, (evidence_name, mix) in ROUTER_CONDITIONS.items():
+        inputs = features[evidence_name]
         torch.manual_seed(router_seed)
         router = EvidenceRouter().to(device)
         optimizer = torch.optim.AdamW(router.parameters(), lr=0.002, weight_decay=0.01)
@@ -139,17 +153,18 @@ def train_routers(device, batch_count, batch_size, epochs, router_seed):
         regret = losses - losses.min(dim=-1, keepdim=True).values
         generator = torch.Generator().manual_seed(router_seed + 1)
         for _ in range(epochs):
-            permutation = torch.randperm(len(features), generator=generator)
+            permutation = torch.randperm(len(inputs), generator=generator)
             for index_cpu in permutation.split(256):
                 index = index_cpu.to(device)
-                probs = router(features[index]).softmax(-1)
+                probs = router(inputs[index]).softmax(-1)
                 loss = (probs * regret[index]).sum(-1).mean()
                 optimizer.zero_grad(set_to_none=True)
                 loss.backward()
                 optimizer.step()
         with torch.no_grad():
-            probs = router(features).softmax(-1)
+            probs = router(inputs).softmax(-1)
             training[name] = {
+                "prefix_evidence": evidence_name,
                 "target_exception_query_share": mix,
                 "final_expected_training_regret": (probs * regret).sum(-1).mean().item(),
             }
@@ -171,10 +186,8 @@ def evaluate_routers(device, routers, seed_start, batch_count, batch_size):
             prefix_x = writes[:, :PREFIX].clone(memory_format=torch.contiguous_format)
             prefix_y = targets[:, :PREFIX].clone(memory_format=torch.contiguous_format)
             prefix_bytes = (prefix_x.untyped_storage().nbytes() + prefix_y.untyped_storage().nbytes()) // batch_size
-            prefix_weights, evidence = fit_candidate_rules(prefix_x, prefix_y)
-            _, strong_evidence = fit_candidate_rules(
-                prefix_x, prefix_y, iterations=10, threshold=0.15,
-            )
+            prefix_weights, evidence_bank = _prefix_fits(prefix_x, prefix_y)
+            evidence, strong_evidence = evidence_bank["default"], evidence_bank["tight"]
             # One prospectively defined score per selector. The stronger fit
             # varies the selection rule only; its picked branch uses the same
             # common writer initialization as every other selector.
@@ -187,9 +200,13 @@ def evaluate_routers(device, routers, seed_start, batch_count, batch_size):
                 BASELINE: evidence[:, :, 3].argmax(dim=-1),
                 "prefix_cv": cross_validated_family(prefix_x, prefix_y),
                 "prefix_tighter_median": strong_evidence[:, :, 2].argmin(dim=-1),
+                "prefix_tighter_soft_inliers": strong_evidence[:, :, 3].argmax(dim=-1),
                 "tagged_family": episode.family,
             }
-            choices.update({name: router(evidence).argmax(-1) for name, router in routers.items()})
+            choices.update({
+                name: router(evidence_bank[ROUTER_CONDITIONS[name][0]]).argmax(-1)
+                for name, router in routers.items()
+            })
             names = list(choices)
             selected = torch.stack(list(choices.values()), dim=1).flatten()
             # Vectorize independent writers for throughput. Each row still
@@ -292,10 +309,23 @@ def evaluate_routers(device, routers, seed_start, batch_count, batch_size):
             })
         same_writer_delta = (arrays[MIXTURE][:, :, :2] - arrays["deferred_three_rules"][:, :, :2]).mean(axis=1)
         same_writer_ci = np.quantile(same_writer_delta[resample].mean(axis=1), (0.025, 0.975), axis=0)
+        matched = {}
+        for name in routers:
+            reference = "prefix_tighter_median" if ROUTER_CONDITIONS[name][0] == "tight" else "prefix_median"
+            delta = (arrays[name][:, :, :2] - arrays[reference][:, :, :2]).mean(axis=1)
+            interval = np.quantile(delta[resample].mean(axis=1), (0.025, 0.975), axis=0)
+            matched[name] = {
+                "preset": reference,
+                "new_key_mse_delta": float(delta[:, 0].mean()),
+                "new_key_mse_ci95": interval[:, 0].tolist(),
+                "exception_mse_delta": float(delta[:, 1].mean()) if fraction else None,
+                "exception_mse_ci95": interval[:, 1].tolist() if fraction else None,
+            }
         worlds.append({
             "exception_fraction": fraction,
             "histories": batch_count * batch_size,
             "rows": rows,
+            "matched_learned_minus_median": matched,
             "mixture_minus_hard_same_state": {
                 "new_key_mse_delta": float(same_writer_delta[:, 0].mean()),
                 "new_key_mse_ci95": same_writer_ci[:, 0].tolist(),
@@ -338,6 +368,7 @@ def main(argv=None):
             "epochs": args.epochs, "router_seed": args.router_seed, "batch_size": args.batch_size,
             "prefix_writes": PREFIX, "writes": WRITES, "fresh_queries": QUERIES,
             "persistent_budget_bytes": BUDGET, "family_names": FAMILY_NAMES,
+            "tight_evidence_fit": TIGHT_FIT,
             "train_exception_fractions": TRAIN_FRACTIONS, "runtime_seconds": perf_counter() - start,
         },
         "training": training, "worlds": worlds,

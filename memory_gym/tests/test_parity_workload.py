@@ -9,10 +9,12 @@ from memory_gym.experiments.parity_workload import (
     _fenwick_build,
     _fenwick_query,
     _fenwick_update,
+    _offline_prefix_cost,
     _pack,
     _query_compiled,
     _query_interval,
     _run_trace,
+    _threshold_reads,
     _trace,
     _unpack,
     _update,
@@ -61,6 +63,23 @@ class ParityWorkloadTests(unittest.TestCase):
         self.assertEqual(grouped["effective_edits"], 24)
         self.assertEqual(frequent["rebuilds"][:3], [0, 25, 24])
         self.assertEqual(grouped["rebuilds"][:3], [0, 25, 8])
+
+    def test_actual_scan_threshold_cannot_use_unpaid_scan_cost(self):
+        cost = torch.tensor([[10, 10, 1]])
+        debt = torch.tensor([0])
+        dirty = torch.tensor([True])
+        use_index, build, _ = _threshold_reads(cost[:, :2], debt, dirty, 12, observe_after_read=True)
+        self.assertEqual(use_index.tolist(), [[False, False]])
+        self.assertEqual(build.tolist(), [False])
+        use_index, build, _ = _threshold_reads(cost, debt, dirty, 12, observe_after_read=True)
+        self.assertEqual(use_index.tolist(), [[False, False, True]])
+        self.assertEqual(build.tolist(), [True])
+
+    def test_offline_comparator_can_wait_through_cheap_reads_before_buying(self):
+        raw, indexed = _offline_prefix_cost(torch.tensor([[1, 1]]), torch.tensor([0]), torch.tensor([1000]), 12)
+        raw, indexed = _offline_prefix_cost(torch.tensor([[20, 20]]), raw, indexed, 12)
+        self.assertEqual(raw.tolist(), [42])
+        self.assertEqual(indexed.tolist(), [22])
 
 
 if __name__ == "__main__":

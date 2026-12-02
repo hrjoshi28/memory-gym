@@ -18,7 +18,10 @@ SEED_START = 78500
 CYCLES = 8
 READS_PER_EDIT = (1, 16)
 EDIT_GROUPS = (1, 4)
-POLICIES = ("raw_interval", "eager_prefix", "lazy_prefix", "threshold_prefix", "fenwick_interval")
+POLICIES = (
+    "raw_interval", "eager_prefix", "lazy_prefix", "threshold_prefix", "actual_scan_prefix", "fenwick_interval",
+)
+DIRECT_READ_BYTES = 4
 
 
 def _pack(values: torch.Tensor, bits: int) -> torch.Tensor:
@@ -132,6 +135,24 @@ def _trace(seed, batch_size, nodes, device):
     return tuple(t.to(device) for t in (initial, positions, codes, queries))
 
 
+def _threshold_reads(costs, debt, dirty, compile_bytes, *, observe_after_read):
+    savings = (costs - DIRECT_READ_BYTES).clamp_min(0)
+    paid = debt[:, None] + savings.cumsum(1, dtype=torch.int32)
+    observed = paid - savings if observe_after_read else paid
+    use_index = ~dirty[:, None] | (observed >= compile_bytes)
+    return use_index, dirty & use_index[:, -1], paid[:, -1]
+
+
+def _offline_prefix_cost(raw_cost, prior_raw, prior_index, compile_bytes):
+    """Update clairvoyant costs for zero or one raw-to-prefix switch in a fixed graph."""
+    raw_after_query = prior_raw[:, None] + raw_cost.cumsum(1, dtype=torch.int32)
+    raw_before_query = raw_after_query - raw_cost
+    queries = raw_cost.shape[1]
+    remaining = torch.arange(queries, 0, -1, device=raw_cost.device, dtype=torch.int32)
+    buy_here = (raw_before_query + compile_bytes + DIRECT_READ_BYTES * remaining).amin(1)
+    return raw_after_query[:, -1], torch.minimum(prior_index + DIRECT_READ_BYTES * queries, buy_here)
+
+
 @torch.inference_mode()
 def _run_trace(initial, positions, codes, queries, group_size, reads_per_edit):
     batch, edges = initial.shape
@@ -143,14 +164,18 @@ def _run_trace(initial, positions, codes, queries, group_size, reads_per_edit):
     compile_bytes = raw_bytes + index_bytes
     fenwick = _fenwick_build(initial)
     fenwick_bytes = fenwick.untyped_storage().nbytes() // batch
-    indexes = [initial_index, *(tuple(torch.zeros_like(t) for t in initial_index) for _ in range(2))]
+    indexes = [initial_index, *(tuple(torch.zeros_like(t) for t in initial_index) for _ in range(3))]
     dirty = [torch.full((batch,), i > 0, dtype=torch.bool, device=device) for i in range(len(indexes))]
     rebuilds = torch.zeros((len(indexes), batch), dtype=torch.int32, device=device)
     rebuilds[0].fill_(1)
     read_bytes = torch.zeros((len(POLICIES), batch), dtype=torch.int32, device=device)
     raw_queries = torch.zeros_like(read_bytes)
-    threshold_debt = torch.zeros(batch, dtype=torch.int32, device=device)
+    threshold_debt = torch.zeros((2, batch), dtype=torch.int32, device=device)
     effective = torch.zeros(batch, dtype=torch.int32, device=device)
+    offline_total = torch.zeros_like(effective)
+    offline_raw = torch.zeros_like(effective)
+    never_bought = torch.iinfo(torch.int32).max // 2
+    offline_index = torch.full_like(effective, never_bought)
     fenwick_edits = torch.zeros_like(effective)
     disconnected = torch.zeros((), dtype=torch.int32, device=device)
     reference = initial.clone()
@@ -170,6 +195,9 @@ def _run_trace(initial, positions, codes, queries, group_size, reads_per_edit):
             prior = _update(history, positions[:, step], codes[:, step])
             changed = prior != codes[:, step]
             effective += changed.int()
+            offline_total += torch.where(changed, torch.minimum(offline_raw, offline_index), 0)
+            offline_raw = torch.where(changed, 0, offline_raw)
+            offline_index = torch.where(changed, never_bought, offline_index)
             fenwick_edits += _fenwick_update(fenwick, positions[:, step], prior, codes[:, step])
             reference.scatter_(1, positions[:, step:step + 1], codes[:, step:step + 1])
             dirty = [flag | changed for flag in dirty]
@@ -185,40 +213,46 @@ def _run_trace(initial, positions, codes, queries, group_size, reads_per_edit):
         raw, raw_cost, optimistic_raw_cost = _query_interval(observed_edges, batch_queries)
         disconnected += (truth < 0).sum(dtype=torch.int32)
         refresh(1, dirty[1])
-        # Use endpoint separation as an upper bound for the raw path scan. The
-        # online policy observes no future edit or query and learns no weights.
-        debt = threshold_debt[:, None] + (optimistic_raw_cost - 4).clamp_min(0).cumsum(1, dtype=torch.int32)
-        threshold_refresh = dirty[2] & (debt[:, -1] >= compile_bytes)
-        threshold_use_index = ~dirty[2][:, None] | (debt >= compile_bytes)
-        refresh(2, threshold_refresh)
-        threshold_debt = torch.where(dirty[2], debt[:, -1], 0)
+        offline_raw, offline_index = _offline_prefix_cost(raw_cost, offline_raw, offline_index, compile_bytes)
         eager = _query_compiled(indexes[0], batch_queries)
         lazy = _query_compiled(indexes[1], batch_queries)
-        threshold_index = _query_compiled(indexes[2], batch_queries)
-        threshold = torch.where(threshold_use_index, threshold_index, raw)
+        threshold_answers = []
+        for i, costs in enumerate((optimistic_raw_cost, raw_cost)):
+            which = i + 2
+            use_index, build, debt = _threshold_reads(
+                costs, threshold_debt[i], dirty[which], compile_bytes, observe_after_read=(i == 1),
+            )
+            refresh(which, build)
+            threshold_debt[i] = torch.where(dirty[which], debt, 0)
+            indexed = _query_compiled(indexes[which], batch_queries)
+            threshold_answers.append(torch.where(use_index, indexed, raw))
+            read_bytes[i + 3] += torch.where(use_index, DIRECT_READ_BYTES, raw_cost).sum(1, dtype=torch.int32)
+            raw_queries[i + 3] += (~use_index).sum(1, dtype=torch.int32)
         fenwick_answer, fenwick_query_nodes = _fenwick_query(fenwick, batch_queries)
-        for prediction in (raw, eager, lazy, threshold, fenwick_answer):
+        for prediction in (raw, eager, lazy, *threshold_answers, fenwick_answer):
             if not torch.equal(prediction, truth):
                 raise AssertionError("A reader returned stale or incorrect parity.")
         read_bytes[0] += raw_cost.sum(1, dtype=torch.int32)
-        read_bytes[1] += 4 * batch_queries.shape[1]
-        read_bytes[2] += 4 * batch_queries.shape[1]
-        read_bytes[3] += torch.where(threshold_use_index, 4, raw_cost).sum(1, dtype=torch.int32)
-        read_bytes[4] += 2 * fenwick_query_nodes.sum(1, dtype=torch.int32)
+        read_bytes[1:3] += DIRECT_READ_BYTES * batch_queries.shape[1]
+        read_bytes[-1] += 2 * fenwick_query_nodes.sum(1, dtype=torch.int32)
         raw_queries[0] += batch_queries.shape[1]
-        raw_queries[3] += (~threshold_use_index).sum(1, dtype=torch.int32)
 
     rebuilds = torch.nn.functional.pad(rebuilds, (0, 0, 1, 1))
     charged_edits = num_edits + effective
     state_traffic = compile_bytes * rebuilds
-    state_traffic[4] = raw_bytes + fenwick_bytes + 4 * fenwick_edits
-    totals = (read_bytes + charged_edits + state_traffic).sum(1, dtype=torch.int32)
-    rebuilds[4].fill_(1)
+    state_traffic[-1] = raw_bytes + fenwick_bytes + 4 * fenwick_edits
+    costs = read_bytes + charged_edits + state_traffic
+    oracle = offline_total + torch.minimum(offline_raw, offline_index) + charged_edits
+    if (oracle > costs[[0, 2, 3, 4]]).any():
+        raise AssertionError("The offline raw-to-prefix comparator missed a feasible online schedule.")
+    totals = costs.sum(1, dtype=torch.int32)
+    rebuilds[-1].fill_(1)
     return {
         "query_bytes": read_bytes.sum(1, dtype=torch.int32).tolist(),
         "raw_queries": raw_queries.sum(1, dtype=torch.int32).tolist(),
         "rebuilds": rebuilds.sum(1, dtype=torch.int32).tolist(),
         "total_bytes": totals.tolist(),
+        "offline_prefix_total_bytes": int(oracle.sum(dtype=torch.int32)),
         "effective_edits": int(effective.sum(dtype=torch.int32)),
         "disconnected_queries": int(disconnected),
         "raw_state_bytes": raw_bytes,
@@ -242,8 +276,8 @@ def run_parity_workload(device: torch.device, *, seed_count: int, batch_size: in
                 raw_bytes = measures[0]["raw_state_bytes"]
                 index_bytes = measures[0]["index_bytes"]
                 fenwick_bytes = measures[0]["fenwick_bytes"]
-                state_bytes = (0, index_bytes, index_bytes, index_bytes, fenwick_bytes)
-                policy_bytes = (0, 0, 1, 5, 0)
+                state_bytes = (0, index_bytes, index_bytes, index_bytes, index_bytes, fenwick_bytes)
+                policy_bytes = (0, 0, 1, 5, 5, 0)
                 operators = []
                 for i, name in enumerate(POLICIES):
                     aggregates = {
@@ -270,6 +304,7 @@ def run_parity_workload(device: torch.device, *, seed_count: int, batch_size: in
                     "component_parity_index_bytes_per_history": index_bytes,
                     "fenwick_tree_bytes_per_history": fenwick_bytes,
                     "mean_fenwick_update_node_touches": sum(row["fenwick_update_nodes"] for row in measures) / histories,
+                    "mean_offline_raw_or_prefix_bytes": sum(row["offline_prefix_total_bytes"] for row in measures) / histories,
                     "operators": operators,
                 })
     return {
@@ -277,6 +312,8 @@ def run_parity_workload(device: torch.device, *, seed_count: int, batch_size: in
         "schedule": "The prefix is all-present and eager prefix and the incremental Fenwick tree both build immediately. Each four-edit cycle deletes, reinserts, flips and duplicates one edge assignment. Edit order and ordered query endpoints are shared across schedules; the read-visible graph can change with interleaving.",
         "resource_scope": "Counts logical packed data byte loads and stores on an ordered path. Policy metadata occupies one dirty-flag byte for lazy and one flag plus four byte debt for threshold. The byte-work metric excludes policy bookkeeping. Raw reads scan through the first missing edge or the target. Direct reads are charged four byte accesses. Edits charge one byte read and one write if effective. Each index build charges the packed edges read and index bytes written. Fenwick nodes store missing-edge counts and parity together in int16. Each active update node charges four bytes for load and store and each read node charges a two-byte load. Batching, tensor scratch, CPU/GPU transport, dispatch, and hardware timings are separate.",
         "threshold_policy": "A deterministic online policy compiles when cumulative optimistic raw-byte savings reach the index build cost after an effective edit. The optimism comes from query endpoint distance, without inspecting dropped edges.",
+        "actual_scan_policy": "Accumulate positive excess above a direct read from completed raw scans. After reaching the build cost, compile before the next query if no effective edit has invalidated the plan.",
+        "offline_comparator": "For each unchanged graph, the comparator can scan throughout or buy the prefix index at any query and then use it until the next effective edit. It knows the exact future scan costs and excludes other data structures.",
         "worlds": rows,
     }
 
