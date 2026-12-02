@@ -34,7 +34,7 @@ All **6/6** foundational differentiable-memory theorems verified numerically:
 
 **Calibration-Illusion Audit:** At $N=32$, additive `linear_attention` has uncalibrated rate-distortion `recoverable_bits_rd = 0.0` bits (zero due to variance inflation), yet scale-invariant linearly recoverable mutual information `recoverable_bits_mi = 160.1` bits (matching its `59.9%` nearest-prototype recall). Reporting both bounds eliminates scale artifacts.
 
-### 2.2 True Shannon Capacity Cliff (Exact Discrete Quantized $H(V|K) = 256$ bits, Real Int8 State)
+### 2.2 Nominal Quantization Sweep ($H(V|K) = 256$ bits)
 
 | Operator | $B/H=0.25$ ($I/H$) | $B/H=0.5$ ($I/H$) | $B/H=1$ ($I/H$) | $B/H=2$ ($I/H$) | $B/H=4$ ($I/H$) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -44,7 +44,7 @@ All **6/6** foundational differentiable-memory theorems verified numerically:
 | `gated_delta_rule` | 0.1% ± 0.2% | 4.3% ± 0.4% | 5.7% ± 0.5% | 7.2% ± 0.5% | 11.5% ± 2.7% |
 | `online_ridge_regression` | 0.0% ± 0.0% | 0.0% ± 0.0% | 0.2% ± 0.1% | 0.3% ± 0.1% | 37.4% ± 7.9% |
 
-**Shannon Wall Verification:** Across all operators with physically int8-quantized states, recovered information strictly obeys $I(V; \hat{V} \mid K) \le \min(B, H(V|K))$, collapsing sharply below the $B/H = 1.0$ Shannon wall.
+The sweep rounds and rescales floating-point states on an adaptive grid. The nominal budget omits the state-dependent scale, and key and value dimensions vary. The later packed-capacity study checks physical byte budgets.
 
 ### 2.3 M1 Key Correlation Stress Test ($N=16, d=16$) — Ridge Whitening & Decoupled Erase
 
@@ -249,9 +249,11 @@ All operators use `build_matched_e2e_model(...)` so **active gradient-receiving 
 | `structural_episodic` | 432 | 432 | 432 | 432 | 432 | 0.0000 | 612 B |
 | `ttt_nonlinear_episodic` | 1,280 | 1,280 | 1,280 | 1,280 | 1,280 | 0.0000 | 2.91 KB |
 
-### 5.4 Information Bottleneck Plane ($I(H; M)$ Memorization vs. $I(M; Y)$ Generalization)
+### 5.4 Seen and Unseen Prediction Bit Proxies
 
-| World | Operator | State | $I(H; M)$ bits | $I(M; Y)$ bits | Ratio $I(M;Y)/I(H;M)$ | Unseen OOD MSE |
+The seen and unseen bit scores compare predictions with targets on each subset. Continuous scores sum per-coordinate Gaussian correlation proxies, which can double-count dependent outputs.
+
+| World | Operator | State | Seen bit proxy | Unseen bit proxy | Unseen / seen | Unseen OOD MSE |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | `linear_with_exceptions` | `softmax_attention` | 2.00 KB | 362.0 | **62.4** | 0.173 | 0.2753 |
 | `linear_with_exceptions` | `softmax_bounded` | 1.00 KB | 142.6 | **42.4** | 0.297 | 0.3227 |

@@ -1,0 +1,1391 @@
+{
+  "meta": {
+    "utc_timestamp": "2026-12-02T09:05:12.272119+00:00",
+    "device": "mps",
+    "torch": "2.15.0",
+    "mps_cpu_fallback": "0",
+    "training_histories": 6144,
+    "train_batch_count": 96,
+    "train_seed_start": 41000,
+    "eval_batch_count": 32,
+    "eval_seed_start": 54000,
+    "epochs": 30,
+    "router_seed": 1857,
+    "batch_size": 64,
+    "prefix_writes": 12,
+    "writes": 32,
+    "fresh_queries": 48,
+    "persistent_budget_bytes": 256,
+    "family_names": [
+      "linear",
+      "interaction",
+      "periodic"
+    ],
+    "train_exception_fractions": [
+      0.125,
+      0.25,
+      0.375,
+      0.5
+    ],
+    "runtime_seconds": 7.759344583027996
+  },
+  "training": {
+    "learned_predict": {
+      "target_exception_query_share": 0.0,
+      "final_expected_training_regret": 0.39920520782470703
+    },
+    "learned_mixed": {
+      "target_exception_query_share": 0.75,
+      "final_expected_training_regret": 0.22857552766799927
+    }
+  },
+  "worlds": [
+    {
+      "exception_fraction": 0.0,
+      "histories": 2048,
+      "rows": [
+        {
+          "operator": "fixed_linear",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.3349609375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.68408203125,
+            -0.6455078125
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 0.0,
+            "periodic": 0.0
+          },
+          "new_key_mse": 0.755407790219647,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.7527381445753134,
+          "routing_projection_mse": 0.6122758552373853,
+          "coefficient_estimation_mse": 0.14046228933792815,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.732849824058479,
+            0.7767839701918308
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "fixed_interaction",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.31787109375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.70068359375,
+            -0.6640625
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.0,
+            "interaction": 1.0,
+            "periodic": 0.0
+          },
+          "new_key_mse": 0.8793235579749548,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.8830906136741659,
+          "routing_projection_mse": 0.6821289006911684,
+          "coefficient_estimation_mse": 0.20096171298299748,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.8513918225084729,
+            0.9069220390736751
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "fixed_periodic",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.34716796875,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.67236328125,
+            -0.63330078125
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.0,
+            "interaction": 0.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.7204250092731358,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.7224548038950036,
+          "routing_projection_mse": 0.6019240717287175,
+          "coefficient_estimation_mse": 0.12053073216628607,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.69734285966775,
+            0.7437410709887737
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "prefix_huber",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.0005667605385925034,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.0005689811068705364,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.0005689811068705364,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "prefix_median",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.99951171875,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.00146484375,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 0.9984639016897081,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.0011079614074306354,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.0011772661507520876,
+          "routing_projection_mse": 0.00048828125,
+          "coefficient_estimation_mse": 0.0006889849007520876,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.001623602606514396
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "prefix_soft_inliers",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.0005667605385925034,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.0005689811068705364,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.0005689811068705364,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "prefix_cv",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.0005667605385925034,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.0005689811068705364,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.0005689811068705364,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "prefix_tighter_median",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.99755859375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.00439453125,
+            -0.00048828125
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 0.9923195084485407,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.003153290846934609,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.003361413544685332,
+          "routing_projection_mse": 0.0024414062791038305,
+          "coefficient_estimation_mse": 0.0009200072655815017,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0006056059629031552,
+            0.005028039718084544
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "tagged_family",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.0005667605385925034,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.0005689811068705364,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.0005689811068705364,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "learned_predict",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 2444,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.99951171875,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.00146484375,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 0.9985935302390999
+          },
+          "new_key_mse": 0.0011969854978731709,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.0012181854360064914,
+          "routing_projection_mse": 0.00041407145909033716,
+          "coefficient_estimation_mse": 0.0008041139769161543,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0018906748778420024
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "learned_mixed",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 2444,
+          "within_persistent_budget": true,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.0005667605385925034,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.0005689811068705364,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.0005689811068705364,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "deferred_three_rules",
+          "max_persistent_bytes_per_history": 252,
+          "final_bytes_per_history": 252,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.0005667605523317354,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.0005689811228684061,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.0005689811228684061,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -1.5958767640711356e-11,
+            4.432636480089514e-11
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "deferred_mixture_reader",
+          "max_persistent_bytes_per_history": 252,
+          "final_bytes_per_history": 252,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": null,
+          "family_accuracy_delta_vs_soft_inliers_ci95": null,
+          "family_accuracy_by_true_family": {},
+          "new_key_mse": 0.0005667667814787114,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.0005689822428394109,
+          "routing_projection_mse": null,
+          "coefficient_estimation_mse": null,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            1.462605370150527e-09,
+            1.4235025980191552e-08
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "fifo_12",
+          "max_persistent_bytes_per_history": 240,
+          "final_bytes_per_history": 240,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.005475198446363905,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.00554288920437962,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.00554288920437962,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.004520011612656772,
+            0.005304490331916489
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        },
+        {
+          "operator": "archive_32",
+          "max_persistent_bytes_per_history": 640,
+          "final_bytes_per_history": 640,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": false,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.0017069047662872094,
+          "exception_mse": null,
+          "exact_clean_population_mse": 0.0017119495875999036,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.0017119495875999036,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0011041142592807002,
+            0.00117562016544267
+          ],
+          "exception_delta_vs_soft_inliers_ci95": null
+        }
+      ],
+      "mixture_minus_hard_same_state": {
+        "new_key_mse_delta": 6.2291469760111795e-09,
+        "new_key_mse_ci95": [
+          1.4360232780674665e-09,
+          1.4226874300860005e-08
+        ],
+        "exception_mse_delta": null,
+        "exception_mse_ci95": null
+      }
+    },
+    {
+      "exception_fraction": 0.25,
+      "histories": 2048,
+      "rows": [
+        {
+          "operator": "fixed_linear",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.3349609375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.5712890625,
+            -0.50927734375
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 0.0,
+            "periodic": 0.0
+          },
+          "new_key_mse": 0.970321954824179,
+          "exception_mse": 0.3086385378148938,
+          "exact_clean_population_mse": 0.970072929125493,
+          "routing_projection_mse": 0.6122758552373853,
+          "coefficient_estimation_mse": 0.3577970738881078,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.6369875183835279,
+            0.7427707271009751
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.2178343354903272,
+            0.24850051432075557
+          ]
+        },
+        {
+          "operator": "fixed_interaction",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.31787109375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.58447265625,
+            -0.53173828125
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.0,
+            "interaction": 1.0,
+            "periodic": 0.0
+          },
+          "new_key_mse": 1.1645981317734737,
+          "exception_mse": 0.3246701100238818,
+          "exact_clean_population_mse": 1.161724192960861,
+          "routing_projection_mse": 0.6821289006911684,
+          "coefficient_estimation_mse": 0.47959529226969266,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.8423305590631927,
+            0.9315394114705186
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.2282571763237881,
+            0.27082880210559623
+          ]
+        },
+        {
+          "operator": "fixed_periodic",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.34716796875,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.5517578125,
+            -0.5009765625
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.0,
+            "interaction": 0.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.944168422520697,
+          "exception_mse": 0.3181048924693222,
+          "exact_clean_population_mse": 0.9490299134058517,
+          "routing_projection_mse": 0.6019240717287175,
+          "coefficient_estimation_mse": 0.3471058416771342,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.6199130238879548,
+            0.7041909128140613
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.22696667118203145,
+            0.25721347647211523
+          ]
+        },
+        {
+          "operator": "prefix_huber",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.77587890625,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.12158203125,
+            -0.07861328125
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.782798833819242,
+            "interaction": 0.7788018433179723,
+            "periodic": 0.7665260196905767
+          },
+          "new_key_mse": 0.5234437960856368,
+          "exception_mse": 0.15564805939854676,
+          "exact_clean_population_mse": 0.5193078541244631,
+          "routing_projection_mse": 0.2135090834053699,
+          "coefficient_estimation_mse": 0.3057987707190932,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.20577123218863774,
+            0.2831469742193022
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.06607953894784806,
+            0.09500600981580636
+          ]
+        },
+        {
+          "operator": "prefix_median",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.84716796875,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.0380859375,
+            -0.0185546875
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.8367346938775511,
+            "interaction": 0.8663594470046083,
+            "periodic": 0.8396624472573839
+          },
+          "new_key_mse": 0.3191210323494431,
+          "exception_mse": 0.09129653350782974,
+          "exact_clean_population_mse": 0.3161244888720205,
+          "routing_projection_mse": 0.1441494783211965,
+          "coefficient_estimation_mse": 0.17197501055082398,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.025335829522869346,
+            0.054581574636480924
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.009214998197560931,
+            0.023167554744406973
+          ]
+        },
+        {
+          "operator": "prefix_soft_inliers",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.87548828125,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.8498542274052479,
+            "interaction": 0.9032258064516129,
+            "periodic": 0.8748241912798875
+          },
+          "new_key_mse": 0.27919836241355256,
+          "exception_mse": 0.07539131116016051,
+          "exact_clean_population_mse": 0.27684480805871203,
+          "routing_projection_mse": 0.11657126428326592,
+          "coefficient_estimation_mse": 0.16027354377544611,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operator": "prefix_cv",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.72265625,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.173828125,
+            -0.13134765625
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.706997084548105,
+            "interaction": 0.717357910906298,
+            "periodic": 0.7426160337552743
+          },
+          "new_key_mse": 0.5554421687153166,
+          "exception_mse": 0.16030992899176671,
+          "exact_clean_population_mse": 0.5543150136586661,
+          "routing_projection_mse": 0.2637633456324693,
+          "coefficient_estimation_mse": 0.2905516680261968,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.24028289049904786,
+            0.3124953397420427
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.07390627253021935,
+            0.09661998426608033
+          ]
+        },
+        {
+          "operator": "prefix_tighter_median",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.91552734375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.02880859375,
+            0.052734375
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.9183673469387755,
+            "interaction": 0.9078341013824884,
+            "periodic": 0.919831223628692
+          },
+          "new_key_mse": 0.2042759631534352,
+          "exception_mse": 0.06278731828774653,
+          "exact_clean_population_mse": 0.20458322065698553,
+          "routing_projection_mse": 0.0803169043501839,
+          "coefficient_estimation_mse": 0.12426631630680163,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.10048179804601602,
+            -0.05092608732104224
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.018589139880819516,
+            -0.005984415013071497
+          ]
+        },
+        {
+          "operator": "tagged_family",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.10400390625,
+            0.14453125
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.10756867285007843,
+          "exception_mse": 0.04168448503332911,
+          "exact_clean_population_mse": 0.10941531800025928,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.10941531800025928,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.20407249278572692,
+            -0.13955151331108767
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.041671302449685754,
+            -0.02649092152914534
+          ]
+        },
+        {
+          "operator": "learned_predict",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 2444,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.86083984375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.024426269531249996,
+            -0.0048828125
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.8717201166180758,
+            "interaction": 0.8294930875576036,
+            "periodic": 0.8790436005625879
+          },
+          "new_key_mse": 0.29265521859005617,
+          "exception_mse": 0.08456422883322579,
+          "exact_clean_population_mse": 0.29145242711453534,
+          "routing_projection_mse": 0.13040339312283322,
+          "coefficient_estimation_mse": 0.16104903399170212,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0005039237487210359,
+            0.027000619896270454
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.00359910236025347,
+            0.015529143546840516
+          ]
+        },
+        {
+          "operator": "learned_mixed",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 2444,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.779296875,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.11767578125,
+            -0.07568359375
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.8309037900874635,
+            "interaction": 0.7434715821812596,
+            "periodic": 0.7623066104078763
+          },
+          "new_key_mse": 0.4770137304936668,
+          "exception_mse": 0.14799802714516286,
+          "exact_clean_population_mse": 0.475689379947525,
+          "routing_projection_mse": 0.2047480061009992,
+          "coefficient_estimation_mse": 0.27094137384652583,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.1596319007258032,
+            0.23898219196444082
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.058587401932586936,
+            0.08802868531992884
+          ]
+        },
+        {
+          "operator": "deferred_three_rules",
+          "max_persistent_bytes_per_history": 252,
+          "final_bytes_per_history": 252,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.9521484375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.060546875,
+            0.09375
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.9358600583090378,
+            "interaction": 0.9646697388632872,
+            "periodic": 0.9563994374120957
+          },
+          "new_key_mse": 0.15332424152287416,
+          "exception_mse": 8.397725174785592,
+          "exact_clean_population_mse": 0.1539919814611892,
+          "routing_projection_mse": 0.045476846455130726,
+          "coefficient_estimation_mse": 0.10851513500605847,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.1526018615344414,
+            -0.1005695138596435
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            8.271379067646787,
+            8.369401795726318
+          ]
+        },
+        {
+          "operator": "deferred_mixture_reader",
+          "max_persistent_bytes_per_history": 252,
+          "final_bytes_per_history": 252,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": null,
+          "family_accuracy_delta_vs_soft_inliers_ci95": null,
+          "family_accuracy_by_true_family": {},
+          "new_key_mse": 0.12610160065857912,
+          "exception_mse": 8.373485230724327,
+          "exact_clean_population_mse": 0.12629011295211967,
+          "routing_projection_mse": null,
+          "coefficient_estimation_mse": null,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.18078587114622485,
+            -0.12623244700920713
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            8.250349445159006,
+            8.34247012850076
+          ]
+        },
+        {
+          "operator": "fifo_12",
+          "max_persistent_bytes_per_history": 240,
+          "final_bytes_per_history": 240,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.93115234375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.029296875,
+            0.080078125
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.9212827988338192,
+            "interaction": 0.9324116743471582,
+            "periodic": 0.939521800281294
+          },
+          "new_key_mse": 0.2753989745133829,
+          "exception_mse": 5.751587372098584,
+          "exact_clean_population_mse": 0.271335522870757,
+          "routing_projection_mse": 0.06610189186176285,
+          "coefficient_estimation_mse": 0.20523363100899417,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.05307445848082226,
+            0.044528086754687654
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            5.612132324317758,
+            5.744587833856983
+          ]
+        },
+        {
+          "operator": "archive_32",
+          "max_persistent_bytes_per_history": 640,
+          "final_bytes_per_history": 640,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": false,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.10400390625,
+            0.14453125
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.008910674958378051,
+          "exception_mse": 0.0,
+          "exact_clean_population_mse": 0.009124864363816876,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.009124864363816876,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.31046143151964467,
+            -0.23082903939984797
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.08584930628317125,
+            -0.0653391494475727
+          ]
+        }
+      ],
+      "mixture_minus_hard_same_state": {
+        "new_key_mse_delta": -0.027222640864295045,
+        "new_key_mse_ci95": [
+          -0.03707996013638422,
+          -0.01859958270994717
+        ],
+        "exception_mse_delta": -0.024239944061264396,
+        "exception_mse_ci95": [
+          -0.039490237802965567,
+          -0.009400930095580394
+        ]
+      }
+    },
+    {
+      "exception_fraction": 0.5,
+      "histories": 2048,
+      "rows": [
+        {
+          "operator": "fixed_linear",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.3349609375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.216796875,
+            -0.15867919921874996
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 0.0,
+            "periodic": 0.0
+          },
+          "new_key_mse": 1.6077510173983,
+          "exception_mse": 2.2021457366936374,
+          "exact_clean_population_mse": 1.6112522859740466,
+          "routing_projection_mse": 0.6122758552373853,
+          "coefficient_estimation_mse": 0.9989764307366613,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.04096293156822384,
+            0.1394729793864535
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.1827555612388096,
+            -0.08795060796001052
+          ]
+        },
+        {
+          "operator": "fixed_interaction",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.31787109375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.232421875,
+            -0.17724609375
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.0,
+            "interaction": 1.0,
+            "periodic": 0.0
+          },
+          "new_key_mse": 1.7949897101073589,
+          "exception_mse": 2.1897601891105296,
+          "exact_clean_population_mse": 1.791933375300232,
+          "routing_projection_mse": 0.6821289006911684,
+          "coefficient_estimation_mse": 1.1098044746090636,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.22135490448234663,
+            0.3290166229102781
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.1968052802632883,
+            -0.09809774104651295
+          ]
+        },
+        {
+          "operator": "fixed_periodic",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.34716796875,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.20263671875,
+            -0.146484375
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.0,
+            "interaction": 0.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 1.6530863208485869,
+          "exception_mse": 2.1356149434286635,
+          "exact_clean_population_mse": 1.6555157836041587,
+          "routing_projection_mse": 0.6019240717287175,
+          "coefficient_estimation_mse": 1.0535917118754412,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.07784287968970886,
+            0.19166715995895772
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.24261883190774824,
+            -0.16086151355921174
+          ]
+        },
+        {
+          "operator": "prefix_huber",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.49462890625,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.0517578125,
+            -0.00390625
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.4868804664723032,
+            "interaction": 0.49923195084485406,
+            "periodic": 0.4978902953586498
+          },
+          "new_key_mse": 1.8099175309452562,
+          "exception_mse": 2.0256965328590013,
+          "exact_clean_population_mse": 1.8103670430939474,
+          "routing_projection_mse": 0.4793976428627502,
+          "coefficient_estimation_mse": 1.3309694002311971,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.24735699798477526,
+            0.3356927082757352
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.3452535799540783,
+            -0.27667994058938344
+          ]
+        },
+        {
+          "operator": "prefix_median",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.51025390625,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.0341796875,
+            0.009765625
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.47667638483965014,
+            "interaction": 0.5622119815668203,
+            "periodic": 0.49507735583684953
+          },
+          "new_key_mse": 1.600325403715118,
+          "exception_mse": 2.262655874801567,
+          "exact_clean_population_mse": 1.6055701976128773,
+          "routing_projection_mse": 0.4642179017246235,
+          "coefficient_estimation_mse": 1.1413522958882538,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.04318506371346303,
+            0.11996468489630845
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.09589268686358991,
+            -0.052713937860971775
+          ]
+        },
+        {
+          "operator": "prefix_soft_inliers",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.5224609375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.4708454810495627,
+            "interaction": 0.5913978494623656,
+            "periodic": 0.509142053445851
+          },
+          "new_key_mse": 1.5181571582526487,
+          "exception_mse": 2.3376900095463498,
+          "exact_clean_population_mse": 1.5178279909085575,
+          "routing_projection_mse": 0.4533466484572273,
+          "coefficient_estimation_mse": 1.0644813424513302,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "operator": "prefix_cv",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.447265625,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.10009765625,
+            -0.049792480468749956
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.4314868804664723,
+            "interaction": 0.46390168970814133,
+            "periodic": 0.4472573839662447
+          },
+          "new_key_mse": 1.7632867760578392,
+          "exception_mse": 2.0593818042834755,
+          "exact_clean_population_mse": 1.772100353802557,
+          "routing_projection_mse": 0.5240151602192782,
+          "coefficient_estimation_mse": 1.2480851935832789,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.20395761388124925,
+            0.28715734338256527
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.311386569462411,
+            -0.24340627028650488
+          ]
+        },
+        {
+          "operator": "prefix_tighter_median",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.5703125,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.02978515625,
+            0.06494140625
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.5641399416909622,
+            "interaction": 0.5913978494623656,
+            "periodic": 0.5569620253164557
+          },
+          "new_key_mse": 1.4227936597374935,
+          "exception_mse": 2.322071634393069,
+          "exact_clean_population_mse": 1.4247293486364185,
+          "routing_projection_mse": 0.405940345779527,
+          "coefficient_estimation_mse": 1.0187890028568916,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.1335627633566972,
+            -0.058425038969261316
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.04355743614432867,
+            0.013226068918083915
+          ]
+        },
+        {
+          "operator": "tagged_family",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 1.0,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.45654296875,
+            0.49853515625
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 1.0,
+            "interaction": 1.0,
+            "periodic": 1.0
+          },
+          "new_key_mse": 0.8002410430725888,
+          "exception_mse": 2.5986251895083115,
+          "exact_clean_population_mse": 0.803747073225253,
+          "routing_projection_mse": 0.0,
+          "coefficient_estimation_mse": 0.803747073225253,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.7736992448272474,
+            -0.6658787364403792
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            0.2270647073051805,
+            0.29695980794567733
+          ]
+        },
+        {
+          "operator": "learned_predict",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 2444,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.51513671875,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.01953125,
+            0.00537109375
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.5408163265306123,
+            "interaction": 0.4731182795698925,
+            "periodic": 0.5288326300984529
+          },
+          "new_key_mse": 1.554038035226398,
+          "exception_mse": 2.2771001410728786,
+          "exact_clean_population_mse": 1.558644376214005,
+          "routing_projection_mse": 0.4563666959584225,
+          "coefficient_estimation_mse": 1.1022776802555825,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.007148922914535661,
+            0.06640518087193358
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.07732170406707155,
+            -0.0436173490677902
+          ]
+        },
+        {
+          "operator": "learned_mixed",
+          "max_persistent_bytes_per_history": 241,
+          "final_bytes_per_history": 241,
+          "shared_learned_parameter_bytes": 2444,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.50244140625,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            -0.0390625,
+            -0.0004760742187499556
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.5116618075801749,
+            "interaction": 0.39477726574500765,
+            "periodic": 0.5921237693389592
+          },
+          "new_key_mse": 1.7230389822896086,
+          "exception_mse": 2.0589262241555844,
+          "exact_clean_population_mse": 1.7297720455214858,
+          "routing_projection_mse": 0.46542572538601235,
+          "coefficient_estimation_mse": 1.2643463201354734,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            0.16751916027445474,
+            0.24271446221809825
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -0.3094352198200795,
+            -0.24685114323438026
+          ]
+        },
+        {
+          "operator": "deferred_three_rules",
+          "max_persistent_bytes_per_history": 252,
+          "final_bytes_per_history": 252,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.6630859375,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.11669921875,
+            0.1650390625
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.5787172011661808,
+            "interaction": 0.7788018433179723,
+            "periodic": 0.6385372714486639
+          },
+          "new_key_mse": 1.20756460060133,
+          "exception_mse": 8.461142500746064,
+          "exact_clean_population_mse": 1.2080498767505787,
+          "routing_projection_mse": 0.3192521171295084,
+          "coefficient_estimation_mse": 0.8887977596210703,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.3614692822447111,
+            -0.26245358921195105
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            6.0582237389997315,
+            6.193395057395537
+          ]
+        },
+        {
+          "operator": "deferred_mixture_reader",
+          "max_persistent_bytes_per_history": 252,
+          "final_bytes_per_history": 252,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": null,
+          "family_accuracy_delta_vs_soft_inliers_ci95": null,
+          "family_accuracy_by_true_family": {},
+          "new_key_mse": 0.8325550116663862,
+          "exception_mse": 8.146005818503909,
+          "exact_clean_population_mse": 0.8342562781763263,
+          "routing_projection_mse": null,
+          "coefficient_estimation_mse": null,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.7364804457646642,
+            -0.6379797748479639
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            5.757154459465528,
+            5.860783450349118
+          ]
+        },
+        {
+          "operator": "fifo_12",
+          "max_persistent_bytes_per_history": 240,
+          "final_bytes_per_history": 240,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": true,
+          "family_accuracy": 0.59326171875,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.040026855468750004,
+            0.10157470703125004
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.5612244897959183,
+            "interaction": 0.6374807987711214,
+            "periodic": 0.5836849507735584
+          },
+          "new_key_mse": 1.5347052046948022,
+          "exception_mse": 6.5699596125632524,
+          "exact_clean_population_mse": 1.536077055102652,
+          "routing_projection_mse": 0.38469795291894116,
+          "coefficient_estimation_mse": 1.1513791021837108,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -0.06095802046720351,
+            0.09374126743231989
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            4.154531971674442,
+            4.310900188487722
+          ]
+        },
+        {
+          "operator": "archive_32",
+          "max_persistent_bytes_per_history": 640,
+          "final_bytes_per_history": 640,
+          "shared_learned_parameter_bytes": 0,
+          "within_persistent_budget": false,
+          "family_accuracy": 0.955078125,
+          "family_accuracy_delta_vs_soft_inliers_ci95": [
+            0.408203125,
+            0.45654296875
+          ],
+          "family_accuracy_by_true_family": {
+            "linear": 0.9431486880466472,
+            "interaction": 0.9585253456221198,
+            "periodic": 0.9634317862165963
+          },
+          "new_key_mse": 0.1654086482878796,
+          "exception_mse": 0.0,
+          "exact_clean_population_mse": 0.16616378334632032,
+          "routing_projection_mse": 0.04299241869011894,
+          "coefficient_estimation_mse": 0.12317136465620138,
+          "new_key_delta_vs_soft_inliers_ci95": [
+            -1.4091280982290708,
+            -1.296918650702285
+          ],
+          "exception_delta_vs_soft_inliers_ci95": [
+            -2.3851595796546463,
+            -2.290396728448104
+          ]
+        }
+      ],
+      "mixture_minus_hard_same_state": {
+        "new_key_mse_delta": -0.37500958893494385,
+        "new_key_mse_ci95": [
+          -0.4030470919535446,
+          -0.3484915359241377
+        ],
+        "exception_mse_delta": -0.3151366822421551,
+        "exception_mse_ci95": [
+          -0.3482488251844188,
+          -0.284555943889427
+        ]
+      }
+    }
+  ],
+  "cpu_reference": {
+    "frozen_mps_router": true,
+    "absolute_tolerance": 1e-05,
+    "max_absolute_mean_gaps": {
+      "family_accuracy": 0.0,
+      "new_key_mse": 2.893128225878172e-08,
+      "exception_mse": 3.527384251356125e-08,
+      "routing_projection_mse": 8.440110832452774e-10,
+      "coefficient_estimation_mse": 3.759689093385532e-08,
+      "exact_clean_population_mse": 3.7567787103398587e-08
+    }
+  }
+}

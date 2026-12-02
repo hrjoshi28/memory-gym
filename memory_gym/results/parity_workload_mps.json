@@ -1,0 +1,540 @@
+{
+  "meta": {
+    "device": "mps",
+    "torch": "2.15.0",
+    "utc_timestamp": "2026-12-02T09:08:26.212219+00:00",
+    "mps_cpu_fallback": "0",
+    "runtime_seconds_before_cpu_reference": 6.050389542011544
+  },
+  "seed_start": 78500,
+  "seed_count": 4,
+  "batch_size": 32,
+  "schedule": "The prefix is all-present and eager prefix and the incremental Fenwick tree both build immediately. Each four-edit cycle deletes, reinserts, flips and duplicates one edge assignment. Edit order and ordered query endpoints are shared across schedules; the read-visible graph can change with interleaving.",
+  "resource_scope": "Counts logical packed data byte loads and stores on an ordered path. Policy metadata occupies one dirty-flag byte for lazy and one flag plus four byte debt for threshold. The byte-work metric excludes policy bookkeeping. Raw reads scan through the first missing edge or the target. Direct reads are charged four byte accesses. Edits charge one byte read and one write if effective. Each index build charges the packed edges read and index bytes written. Fenwick nodes store missing-edge counts and parity together in int16. Each active update node charges four bytes for load and store and each read node charges a two-byte load. Batching, tensor scratch, CPU/GPU transport, dispatch, and hardware timings are separate.",
+  "threshold_policy": "A deterministic online policy compiles when cumulative optimistic raw-byte savings reach the index build cost after an effective edit. The optimism comes from query endpoint distance, without inspecting dropped edges.",
+  "worlds": [
+    {
+      "nodes": 64,
+      "histories": 128,
+      "edit_requests_per_history": 32,
+      "mean_effective_edits": 24.0,
+      "reads_per_edit": 1,
+      "consecutive_edits_per_read_block": 1,
+      "mean_unreachable_queries": 2.71875,
+      "packed_edge_bytes_per_history": 16,
+      "component_parity_index_bytes_per_history": 72,
+      "fenwick_tree_bytes_per_history": 126,
+      "mean_fenwick_update_node_touches": 72.3984375,
+      "operators": [
+        {
+          "policy": "raw_interval",
+          "persistent_bytes_per_history": 16,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 185.0234375,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 32.0,
+          "mean_total_logical_bytes": 241.0234375
+        },
+        {
+          "policy": "eager_prefix",
+          "persistent_bytes_per_history": 88,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 128.0,
+          "mean_index_builds_including_initial_build": 25.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 2384.0
+        },
+        {
+          "policy": "lazy_prefix",
+          "persistent_bytes_per_history": 89,
+          "policy_metadata_bytes_per_history": 1,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 128.0,
+          "mean_index_builds_including_initial_build": 24.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 2296.0
+        },
+        {
+          "policy": "threshold_prefix",
+          "persistent_bytes_per_history": 93,
+          "policy_metadata_bytes_per_history": 5,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 185.0234375,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 32.0,
+          "mean_total_logical_bytes": 241.0234375
+        },
+        {
+          "policy": "fenwick_interval",
+          "persistent_bytes_per_history": 142,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 383.0625,
+          "mean_index_builds_including_initial_build": 1.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 870.65625
+        }
+      ]
+    },
+    {
+      "nodes": 64,
+      "histories": 128,
+      "edit_requests_per_history": 32,
+      "mean_effective_edits": 24.0,
+      "reads_per_edit": 1,
+      "consecutive_edits_per_read_block": 4,
+      "mean_unreachable_queries": 0.0,
+      "packed_edge_bytes_per_history": 16,
+      "component_parity_index_bytes_per_history": 72,
+      "fenwick_tree_bytes_per_history": 126,
+      "mean_fenwick_update_node_touches": 72.3984375,
+      "operators": [
+        {
+          "policy": "raw_interval",
+          "persistent_bytes_per_history": 16,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 195.4609375,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 32.0,
+          "mean_total_logical_bytes": 251.4609375
+        },
+        {
+          "policy": "eager_prefix",
+          "persistent_bytes_per_history": 88,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 128.0,
+          "mean_index_builds_including_initial_build": 25.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 2384.0
+        },
+        {
+          "policy": "lazy_prefix",
+          "persistent_bytes_per_history": 89,
+          "policy_metadata_bytes_per_history": 1,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 128.0,
+          "mean_index_builds_including_initial_build": 8.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 888.0
+        },
+        {
+          "policy": "threshold_prefix",
+          "persistent_bytes_per_history": 93,
+          "policy_metadata_bytes_per_history": 5,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 195.4609375,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 32.0,
+          "mean_total_logical_bytes": 251.4609375
+        },
+        {
+          "policy": "fenwick_interval",
+          "persistent_bytes_per_history": 142,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 383.0625,
+          "mean_index_builds_including_initial_build": 1.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 870.65625
+        }
+      ]
+    },
+    {
+      "nodes": 64,
+      "histories": 128,
+      "edit_requests_per_history": 32,
+      "mean_effective_edits": 24.0,
+      "reads_per_edit": 16,
+      "consecutive_edits_per_read_block": 1,
+      "mean_unreachable_queries": 43.359375,
+      "packed_edge_bytes_per_history": 16,
+      "component_parity_index_bytes_per_history": 72,
+      "fenwick_tree_bytes_per_history": 126,
+      "mean_fenwick_update_node_touches": 72.3984375,
+      "operators": [
+        {
+          "policy": "raw_interval",
+          "persistent_bytes_per_history": 16,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2994.9453125,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 512.0,
+          "mean_total_logical_bytes": 3050.9453125
+        },
+        {
+          "policy": "eager_prefix",
+          "persistent_bytes_per_history": 88,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2048.0,
+          "mean_index_builds_including_initial_build": 25.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 4304.0
+        },
+        {
+          "policy": "lazy_prefix",
+          "persistent_bytes_per_history": 89,
+          "policy_metadata_bytes_per_history": 1,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2048.0,
+          "mean_index_builds_including_initial_build": 24.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 4216.0
+        },
+        {
+          "policy": "threshold_prefix",
+          "persistent_bytes_per_history": 93,
+          "policy_metadata_bytes_per_history": 5,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2932.6328125,
+          "mean_index_builds_including_initial_build": 4.1328125,
+          "mean_queries_answered_by_raw_interval": 491.2890625,
+          "mean_total_logical_bytes": 3352.3203125
+        },
+        {
+          "policy": "fenwick_interval",
+          "persistent_bytes_per_history": 142,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 6148.625,
+          "mean_index_builds_including_initial_build": 1.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 6636.21875
+        }
+      ]
+    },
+    {
+      "nodes": 64,
+      "histories": 128,
+      "edit_requests_per_history": 32,
+      "mean_effective_edits": 24.0,
+      "reads_per_edit": 16,
+      "consecutive_edits_per_read_block": 4,
+      "mean_unreachable_queries": 0.0,
+      "packed_edge_bytes_per_history": 16,
+      "component_parity_index_bytes_per_history": 72,
+      "fenwick_tree_bytes_per_history": 126,
+      "mean_fenwick_update_node_touches": 72.3984375,
+      "operators": [
+        {
+          "policy": "raw_interval",
+          "persistent_bytes_per_history": 16,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 3162.4375,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 512.0,
+          "mean_total_logical_bytes": 3218.4375
+        },
+        {
+          "policy": "eager_prefix",
+          "persistent_bytes_per_history": 88,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2048.0,
+          "mean_index_builds_including_initial_build": 25.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 4304.0
+        },
+        {
+          "policy": "lazy_prefix",
+          "persistent_bytes_per_history": 89,
+          "policy_metadata_bytes_per_history": 1,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2048.0,
+          "mean_index_builds_including_initial_build": 8.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 2808.0
+        },
+        {
+          "policy": "threshold_prefix",
+          "persistent_bytes_per_history": 93,
+          "policy_metadata_bytes_per_history": 5,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2567.7421875,
+          "mean_index_builds_including_initial_build": 8.0,
+          "mean_queries_answered_by_raw_interval": 257.2578125,
+          "mean_total_logical_bytes": 3327.7421875
+        },
+        {
+          "policy": "fenwick_interval",
+          "persistent_bytes_per_history": 142,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 6148.625,
+          "mean_index_builds_including_initial_build": 1.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 6636.21875
+        }
+      ]
+    },
+    {
+      "nodes": 256,
+      "histories": 128,
+      "edit_requests_per_history": 32,
+      "mean_effective_edits": 24.0,
+      "reads_per_edit": 1,
+      "consecutive_edits_per_read_block": 1,
+      "mean_unreachable_queries": 2.671875,
+      "packed_edge_bytes_per_history": 64,
+      "component_parity_index_bytes_per_history": 288,
+      "fenwick_tree_bytes_per_history": 510,
+      "mean_fenwick_update_node_touches": 94.8046875,
+      "operators": [
+        {
+          "policy": "raw_interval",
+          "persistent_bytes_per_history": 64,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 669.8046875,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 32.0,
+          "mean_total_logical_bytes": 725.8046875
+        },
+        {
+          "policy": "eager_prefix",
+          "persistent_bytes_per_history": 352,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 128.0,
+          "mean_index_builds_including_initial_build": 25.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 8984.0
+        },
+        {
+          "policy": "lazy_prefix",
+          "persistent_bytes_per_history": 353,
+          "policy_metadata_bytes_per_history": 1,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 128.0,
+          "mean_index_builds_including_initial_build": 24.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 8632.0
+        },
+        {
+          "policy": "threshold_prefix",
+          "persistent_bytes_per_history": 357,
+          "policy_metadata_bytes_per_history": 5,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 669.8046875,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 32.0,
+          "mean_total_logical_bytes": 725.8046875
+        },
+        {
+          "policy": "fenwick_interval",
+          "persistent_bytes_per_history": 574,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 514.765625,
+          "mean_index_builds_including_initial_build": 1.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 1523.984375
+        }
+      ]
+    },
+    {
+      "nodes": 256,
+      "histories": 128,
+      "edit_requests_per_history": 32,
+      "mean_effective_edits": 24.0,
+      "reads_per_edit": 1,
+      "consecutive_edits_per_read_block": 4,
+      "mean_unreachable_queries": 0.0,
+      "packed_edge_bytes_per_history": 64,
+      "component_parity_index_bytes_per_history": 288,
+      "fenwick_tree_bytes_per_history": 510,
+      "mean_fenwick_update_node_touches": 94.8046875,
+      "operators": [
+        {
+          "policy": "raw_interval",
+          "persistent_bytes_per_history": 64,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 709.9765625,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 32.0,
+          "mean_total_logical_bytes": 765.9765625
+        },
+        {
+          "policy": "eager_prefix",
+          "persistent_bytes_per_history": 352,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 128.0,
+          "mean_index_builds_including_initial_build": 25.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 8984.0
+        },
+        {
+          "policy": "lazy_prefix",
+          "persistent_bytes_per_history": 353,
+          "policy_metadata_bytes_per_history": 1,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 128.0,
+          "mean_index_builds_including_initial_build": 8.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 3000.0
+        },
+        {
+          "policy": "threshold_prefix",
+          "persistent_bytes_per_history": 357,
+          "policy_metadata_bytes_per_history": 5,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 709.9765625,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 32.0,
+          "mean_total_logical_bytes": 765.9765625
+        },
+        {
+          "policy": "fenwick_interval",
+          "persistent_bytes_per_history": 574,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 514.765625,
+          "mean_index_builds_including_initial_build": 1.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 1523.984375
+        }
+      ]
+    },
+    {
+      "nodes": 256,
+      "histories": 128,
+      "edit_requests_per_history": 32,
+      "mean_effective_edits": 24.0,
+      "reads_per_edit": 16,
+      "consecutive_edits_per_read_block": 1,
+      "mean_unreachable_queries": 43.015625,
+      "packed_edge_bytes_per_history": 64,
+      "component_parity_index_bytes_per_history": 288,
+      "fenwick_tree_bytes_per_history": 510,
+      "mean_fenwick_update_node_touches": 94.8046875,
+      "operators": [
+        {
+          "policy": "raw_interval",
+          "persistent_bytes_per_history": 64,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 10662.15625,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 512.0,
+          "mean_total_logical_bytes": 10718.15625
+        },
+        {
+          "policy": "eager_prefix",
+          "persistent_bytes_per_history": 352,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2048.0,
+          "mean_index_builds_including_initial_build": 25.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 10904.0
+        },
+        {
+          "policy": "lazy_prefix",
+          "persistent_bytes_per_history": 353,
+          "policy_metadata_bytes_per_history": 1,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2048.0,
+          "mean_index_builds_including_initial_build": 24.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 10552.0
+        },
+        {
+          "policy": "threshold_prefix",
+          "persistent_bytes_per_history": 357,
+          "policy_metadata_bytes_per_history": 5,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 8592.4296875,
+          "mean_index_builds_including_initial_build": 10.4140625,
+          "mean_queries_answered_by_raw_interval": 403.2578125,
+          "mean_total_logical_bytes": 12314.1796875
+        },
+        {
+          "policy": "fenwick_interval",
+          "persistent_bytes_per_history": 574,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 8191.8125,
+          "mean_index_builds_including_initial_build": 1.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 9201.03125
+        }
+      ]
+    },
+    {
+      "nodes": 256,
+      "histories": 128,
+      "edit_requests_per_history": 32,
+      "mean_effective_edits": 24.0,
+      "reads_per_edit": 16,
+      "consecutive_edits_per_read_block": 4,
+      "mean_unreachable_queries": 0.0,
+      "packed_edge_bytes_per_history": 64,
+      "component_parity_index_bytes_per_history": 288,
+      "fenwick_tree_bytes_per_history": 510,
+      "mean_fenwick_update_node_touches": 94.8046875,
+      "operators": [
+        {
+          "policy": "raw_interval",
+          "persistent_bytes_per_history": 64,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 11316.6640625,
+          "mean_index_builds_including_initial_build": 0.0,
+          "mean_queries_answered_by_raw_interval": 512.0,
+          "mean_total_logical_bytes": 11372.6640625
+        },
+        {
+          "policy": "eager_prefix",
+          "persistent_bytes_per_history": 352,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2048.0,
+          "mean_index_builds_including_initial_build": 25.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 10904.0
+        },
+        {
+          "policy": "lazy_prefix",
+          "persistent_bytes_per_history": 353,
+          "policy_metadata_bytes_per_history": 1,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 2048.0,
+          "mean_index_builds_including_initial_build": 8.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 4920.0
+        },
+        {
+          "policy": "threshold_prefix",
+          "persistent_bytes_per_history": 357,
+          "policy_metadata_bytes_per_history": 5,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 4711.296875,
+          "mean_index_builds_including_initial_build": 8.0,
+          "mean_queries_answered_by_raw_interval": 153.6015625,
+          "mean_total_logical_bytes": 7583.296875
+        },
+        {
+          "policy": "fenwick_interval",
+          "persistent_bytes_per_history": 574,
+          "policy_metadata_bytes_per_history": 0,
+          "query_accuracy_including_unreachable": 1.0,
+          "mean_query_record_bytes": 8191.8125,
+          "mean_index_builds_including_initial_build": 1.0,
+          "mean_queries_answered_by_raw_interval": 0.0,
+          "mean_total_logical_bytes": 9201.03125
+        }
+      ]
+    }
+  ],
+  "cpu_reference": {
+    "counts_and_payloads_equal": true
+  }
+}

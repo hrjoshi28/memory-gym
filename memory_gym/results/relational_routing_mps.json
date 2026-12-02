@@ -1,0 +1,4511 @@
+{
+  "seed_start": 63000,
+  "seed_count": 16,
+  "batch_size": 24,
+  "chains": 4,
+  "queries_per_distance": 8,
+  "compiled_solver_backend": "cpu",
+  "resource_scope": "Persistent tensor payload; propagation workspace, dense closure, dispatch, and temporary pointers are distinct costs.",
+  "worlds": [
+    {
+      "chain_nodes": 16,
+      "nodes": 64,
+      "histories": 384,
+      "raw_history_bytes_per_history": 180,
+      "paired_anchor_trials_per_distance": 6144,
+      "scalar_full_edge_xor_accuracy": 1.0,
+      "scalar_local_path_accuracy": 0.500732421875,
+      "scalar_persistent_bytes_per_history": 1,
+      "global_xor_analytic_local_path_accuracy": 0.5,
+      "rows": [
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 1,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 3840
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 3840
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 3840
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 3840
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 7680
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 7680
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 7680
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 7680
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 15360
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 15360
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 15360
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 15360
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 30720
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 30720
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 30720
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 8,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 30720
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 262144
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 262144
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 262144
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 262144
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 524288
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 524288
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 524288
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 524288
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 786432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 786432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 786432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 180,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 8,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 786432
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 72,
+          "persistent_to_raw_ratio": 0.4,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 15,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 60
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 72,
+          "persistent_to_raw_ratio": 0.4,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 15,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 60
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 72,
+          "persistent_to_raw_ratio": 0.4,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 15,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 60
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 60,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 72,
+          "persistent_to_raw_ratio": 0.4,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 15,
+          "query_distance": 8,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 60
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 1,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 1,
+          "known_count": 1547,
+          "known_fraction": 0.5035807291666666,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.7517903645833334,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 1920
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 1920
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 1920
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 1920
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 1,
+          "known_count": 1547,
+          "known_fraction": 0.5035807291666666,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.7517903645833334,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 3840
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 2,
+          "known_count": 722,
+          "known_fraction": 0.23502604166666666,
+          "analytic_known_fraction": 0.2457627118644068,
+          "paired_anchor_accuracy": 0.6175130208333334,
+          "analytic_paired_anchor_accuracy": 0.6228813559322034,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 3840
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 3840
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 3840
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 1,
+          "known_count": 1547,
+          "known_fraction": 0.5035807291666666,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.7517903645833334,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 7680
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 2,
+          "known_count": 722,
+          "known_fraction": 0.23502604166666666,
+          "analytic_known_fraction": 0.2457627118644068,
+          "paired_anchor_accuracy": 0.6175130208333334,
+          "analytic_paired_anchor_accuracy": 0.6228813559322034,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 7680
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 4,
+          "known_count": 148,
+          "known_fraction": 0.048177083333333336,
+          "analytic_known_fraction": 0.05619982158786798,
+          "paired_anchor_accuracy": 0.5240885416666666,
+          "analytic_paired_anchor_accuracy": 0.528099910793934,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 7680
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 7680
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 1,
+          "known_count": 1547,
+          "known_fraction": 0.5035807291666666,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.7517903645833334,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 15360
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 2,
+          "known_count": 722,
+          "known_fraction": 0.23502604166666666,
+          "analytic_known_fraction": 0.2457627118644068,
+          "paired_anchor_accuracy": 0.6175130208333334,
+          "analytic_paired_anchor_accuracy": 0.6228813559322034,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 15360
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 4,
+          "known_count": 148,
+          "known_fraction": 0.048177083333333336,
+          "analytic_known_fraction": 0.05619982158786798,
+          "paired_anchor_accuracy": 0.5240885416666666,
+          "analytic_paired_anchor_accuracy": 0.528099910793934,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 15360
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 8,
+          "known_count": 5,
+          "known_fraction": 0.0016276041666666667,
+          "analytic_known_fraction": 0.0022875311953459835,
+          "paired_anchor_accuracy": 0.5008138020833334,
+          "analytic_paired_anchor_accuracy": 0.501143765597673,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 15360
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 1,
+          "known_count": 1547,
+          "known_fraction": 0.5035807291666666,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.7517903645833334,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 1,
+          "known_count": 1547,
+          "known_fraction": 0.5035807291666666,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.7517903645833334,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 262144
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 2,
+          "known_count": 722,
+          "known_fraction": 0.23502604166666666,
+          "analytic_known_fraction": 0.2457627118644068,
+          "paired_anchor_accuracy": 0.6175130208333334,
+          "analytic_paired_anchor_accuracy": 0.6228813559322034,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 262144
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 262144
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 262144
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 1,
+          "known_count": 1547,
+          "known_fraction": 0.5035807291666666,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.7517903645833334,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 524288
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 2,
+          "known_count": 722,
+          "known_fraction": 0.23502604166666666,
+          "analytic_known_fraction": 0.2457627118644068,
+          "paired_anchor_accuracy": 0.6175130208333334,
+          "analytic_paired_anchor_accuracy": 0.6228813559322034,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 524288
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 4,
+          "known_count": 148,
+          "known_fraction": 0.048177083333333336,
+          "analytic_known_fraction": 0.05619982158786798,
+          "paired_anchor_accuracy": 0.5240885416666666,
+          "analytic_paired_anchor_accuracy": 0.528099910793934,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 524288
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 524288
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 1,
+          "known_count": 1547,
+          "known_fraction": 0.5035807291666666,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.7517903645833334,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 786432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 2,
+          "known_count": 722,
+          "known_fraction": 0.23502604166666666,
+          "analytic_known_fraction": 0.2457627118644068,
+          "paired_anchor_accuracy": 0.6175130208333334,
+          "analytic_paired_anchor_accuracy": 0.6228813559322034,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 786432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 4,
+          "known_count": 148,
+          "known_fraction": 0.048177083333333336,
+          "analytic_known_fraction": 0.05619982158786798,
+          "paired_anchor_accuracy": 0.5240885416666666,
+          "analytic_paired_anchor_accuracy": 0.528099910793934,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 786432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 90,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 8,
+          "known_count": 5,
+          "known_fraction": 0.0016276041666666667,
+          "analytic_known_fraction": 0.0022875311953459835,
+          "paired_anchor_accuracy": 0.5008138020833334,
+          "analytic_paired_anchor_accuracy": 0.501143765597673,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 786432
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 72,
+          "persistent_to_raw_ratio": 0.4,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 15,
+          "query_distance": 1,
+          "known_count": 1547,
+          "known_fraction": 0.5035807291666666,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.7517903645833334,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 30
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 72,
+          "persistent_to_raw_ratio": 0.4,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 15,
+          "query_distance": 2,
+          "known_count": 722,
+          "known_fraction": 0.23502604166666666,
+          "analytic_known_fraction": 0.2457627118644068,
+          "paired_anchor_accuracy": 0.6175130208333334,
+          "analytic_paired_anchor_accuracy": 0.6228813559322034,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 30
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 72,
+          "persistent_to_raw_ratio": 0.4,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 15,
+          "query_distance": 4,
+          "known_count": 148,
+          "known_fraction": 0.048177083333333336,
+          "analytic_known_fraction": 0.05619982158786798,
+          "paired_anchor_accuracy": 0.5240885416666666,
+          "analytic_paired_anchor_accuracy": 0.528099910793934,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 30
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 30,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 72,
+          "persistent_to_raw_ratio": 0.4,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 15,
+          "query_distance": 8,
+          "known_count": 5,
+          "known_fraction": 0.0016276041666666667,
+          "analytic_known_fraction": 0.0022875311953459835,
+          "paired_anchor_accuracy": 0.5008138020833334,
+          "analytic_paired_anchor_accuracy": 0.501143765597673,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 30
+          }
+        }
+      ]
+    },
+    {
+      "chain_nodes": 64,
+      "nodes": 256,
+      "histories": 384,
+      "raw_history_bytes_per_history": 756,
+      "paired_anchor_trials_per_distance": 6144,
+      "scalar_full_edge_xor_accuracy": 1.0,
+      "scalar_local_path_accuracy": 0.5046657986111112,
+      "scalar_persistent_bytes_per_history": 1,
+      "global_xor_analytic_local_path_accuracy": 0.5,
+      "rows": [
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 1,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 8,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 8,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 16,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 774144
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 774144
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 774144
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 8,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 774144
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 16,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 774144
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 32,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 774144
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 8,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 8,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 16,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 8,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 16,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 756,
+          "persistent_to_raw_ratio": 1.0,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 32,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 1,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 252
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 2,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 252
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 4,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 252
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 8,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 252
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 16,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 252
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 252,
+          "input_record_retention_fraction": 1.0,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 32,
+          "known_count": 3072,
+          "known_fraction": 1.0,
+          "analytic_known_fraction": 1.0,
+          "paired_anchor_accuracy": 1.0,
+          "analytic_paired_anchor_accuracy": 1.0,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 252
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 1,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 0,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 0
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 12096
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 12096
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 12096
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 12096
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 12096
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 1,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 12096
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 2,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 24192
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 4,
+          "known_count": 166,
+          "known_fraction": 0.054036458333333336,
+          "analytic_known_fraction": 0.0610089761436183,
+          "paired_anchor_accuracy": 0.5270182291666666,
+          "analytic_paired_anchor_accuracy": 0.5305044880718092,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 4,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 48384
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 4,
+          "known_count": 166,
+          "known_fraction": 0.054036458333333336,
+          "analytic_known_fraction": 0.0610089761436183,
+          "paired_anchor_accuracy": 0.5270182291666666,
+          "analytic_paired_anchor_accuracy": 0.5305044880718092,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 8,
+          "known_count": 14,
+          "known_fraction": 0.004557291666666667,
+          "analytic_known_fraction": 0.0034835120693336528,
+          "paired_anchor_accuracy": 0.5022786458333334,
+          "analytic_paired_anchor_accuracy": 0.5017417560346669,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 8,
+          "reachable_hop_limit": 8,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 96768
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 4,
+          "known_count": 166,
+          "known_fraction": 0.054036458333333336,
+          "analytic_known_fraction": 0.0610089761436183,
+          "paired_anchor_accuracy": 0.5270182291666666,
+          "analytic_paired_anchor_accuracy": 0.5305044880718092,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 8,
+          "known_count": 14,
+          "known_fraction": 0.004557291666666667,
+          "analytic_known_fraction": 0.0034835120693336528,
+          "paired_anchor_accuracy": 0.5022786458333334,
+          "analytic_paired_anchor_accuracy": 0.5017417560346669,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 9.183375873700542e-06,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5000045916879369,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 16,
+          "reachable_hop_limit": 16,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 193536
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 4,
+          "known_count": 166,
+          "known_fraction": 0.054036458333333336,
+          "analytic_known_fraction": 0.0610089761436183,
+          "paired_anchor_accuracy": 0.5270182291666666,
+          "analytic_paired_anchor_accuracy": 0.5305044880718092,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 8,
+          "known_count": 14,
+          "known_fraction": 0.004557291666666667,
+          "analytic_known_fraction": 0.0034835120693336528,
+          "paired_anchor_accuracy": 0.5022786458333334,
+          "analytic_paired_anchor_accuracy": 0.5017417560346669,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 9.183375873700542e-06,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5000045916879369,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "one_edge_per_round",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 32,
+          "reachable_hop_limit": 32,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 2.4365732698147336e-11,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5000000000121829,
+          "resource_counts": {
+            "directed_messages_per_history_at_reported_depth": 387072
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 2,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 1,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 0
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 4,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 1,
+          "reachable_hop_limit": 2,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 16777216
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 4,
+          "known_count": 166,
+          "known_fraction": 0.054036458333333336,
+          "analytic_known_fraction": 0.0610089761436183,
+          "paired_anchor_accuracy": 0.5270182291666666,
+          "analytic_paired_anchor_accuracy": 0.5305044880718092,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 8,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 2,
+          "reachable_hop_limit": 4,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 33554432
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 4,
+          "known_count": 166,
+          "known_fraction": 0.054036458333333336,
+          "analytic_known_fraction": 0.0610089761436183,
+          "paired_anchor_accuracy": 0.5270182291666666,
+          "analytic_paired_anchor_accuracy": 0.5305044880718092,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 8,
+          "known_count": 14,
+          "known_fraction": 0.004557291666666667,
+          "analytic_known_fraction": 0.0034835120693336528,
+          "paired_anchor_accuracy": 0.5022786458333334,
+          "analytic_paired_anchor_accuracy": 0.5017417560346669,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 3,
+          "reachable_hop_limit": 8,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 50331648
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 4,
+          "known_count": 166,
+          "known_fraction": 0.054036458333333336,
+          "analytic_known_fraction": 0.0610089761436183,
+          "paired_anchor_accuracy": 0.5270182291666666,
+          "analytic_paired_anchor_accuracy": 0.5305044880718092,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 8,
+          "known_count": 14,
+          "known_fraction": 0.004557291666666667,
+          "analytic_known_fraction": 0.0034835120693336528,
+          "paired_anchor_accuracy": 0.5022786458333334,
+          "analytic_paired_anchor_accuracy": 0.5017417560346669,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 9.183375873700542e-06,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5000045916879369,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 4,
+          "reachable_hop_limit": 16,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 0.0,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 67108864
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 4,
+          "known_count": 166,
+          "known_fraction": 0.054036458333333336,
+          "analytic_known_fraction": 0.0610089761436183,
+          "paired_anchor_accuracy": 0.5270182291666666,
+          "analytic_paired_anchor_accuracy": 0.5305044880718092,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 8,
+          "known_count": 14,
+          "known_fraction": 0.004557291666666667,
+          "analytic_known_fraction": 0.0034835120693336528,
+          "paired_anchor_accuracy": 0.5022786458333334,
+          "analytic_paired_anchor_accuracy": 0.5017417560346669,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 9.183375873700542e-06,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5000045916879369,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "dense_shortcut_squaring",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 378,
+          "persistent_to_raw_ratio": 0.5,
+          "reasoning_rounds": 5,
+          "reachable_hop_limit": 32,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 2.4365732698147336e-11,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5000000000121829,
+          "resource_counts": {
+            "dense_matrix_scalar_multiplications_per_history": 83886080
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 1,
+          "known_count": 1545,
+          "known_fraction": 0.5029296875,
+          "analytic_known_fraction": 0.5,
+          "paired_anchor_accuracy": 0.75146484375,
+          "analytic_paired_anchor_accuracy": 0.75,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 126
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 2,
+          "known_count": 748,
+          "known_fraction": 0.24348958333333334,
+          "analytic_known_fraction": 0.24900398406374502,
+          "paired_anchor_accuracy": 0.6217447916666666,
+          "analytic_paired_anchor_accuracy": 0.6245019920318725,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 126
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 4,
+          "known_count": 166,
+          "known_fraction": 0.054036458333333336,
+          "analytic_known_fraction": 0.0610089761436183,
+          "paired_anchor_accuracy": 0.5270182291666666,
+          "analytic_paired_anchor_accuracy": 0.5305044880718092,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 126
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 8,
+          "known_count": 14,
+          "known_fraction": 0.004557291666666667,
+          "analytic_known_fraction": 0.0034835120693336528,
+          "paired_anchor_accuracy": 0.5022786458333334,
+          "analytic_paired_anchor_accuracy": 0.5017417560346669,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 126
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 16,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 9.183375873700542e-06,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5000045916879369,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 126
+          }
+        },
+        {
+          "method": "compiled_parity_union_find",
+          "retained_input_edges": 126,
+          "input_record_retention_fraction": 0.5,
+          "persistent_bytes_per_history": 288,
+          "persistent_to_raw_ratio": 0.38095238095238093,
+          "reasoning_rounds": 0,
+          "reachable_hop_limit": 63,
+          "query_distance": 32,
+          "known_count": 0,
+          "known_fraction": 0.0,
+          "analytic_known_fraction": 2.4365732698147336e-11,
+          "paired_anchor_accuracy": 0.5,
+          "analytic_paired_anchor_accuracy": 0.5000000000121829,
+          "resource_counts": {
+            "logical_constraint_updates_per_history": 126
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "device": "mps",
+    "torch": "2.15.0",
+    "utc_timestamp": "2026-12-01T23:50:38.197030+00:00",
+    "mps_cpu_fallback": "0",
+    "runtime_seconds_before_cpu_reference": 3.1170222090440802
+  },
+  "cpu_reference": {
+    "integer_counts_and_payloads_equal": true
+  }
+}

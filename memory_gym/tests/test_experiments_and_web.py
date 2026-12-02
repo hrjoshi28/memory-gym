@@ -163,7 +163,7 @@ class TestBenchmarkResultsAndPipeline(unittest.TestCase):
         for sweep_name, rows in t1.items():
             check_sweep_rows(rows, f"phase03_track1.{sweep_name}")
 
-        # True Shannon Cliff physical wall: I(V; V_hat | K) <= min(state_bits, H(V|K))
+        # Archived bit proxies fall below the nominal budget reference.
         for r in t1["m1_shannon_cliff"]:
             mm = r["metrics_mean"]
             self.assertLessEqual(

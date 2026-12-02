@@ -188,11 +188,11 @@ def generate_markdown_report(results: Dict[str, Any]) -> str:
         )
         lines.append("")
 
-    # 2.2 True Shannon Cliff
+    # 2.2 Nominal Quantization Sweep
     if t1.get("m1_shannon_cliff"):
         sc_rows = t1["m1_shannon_cliff"]
         h_exact = int(round(sc_rows[0]["metrics_mean"].get("source_entropy_bits", 256.0)))
-        lines.append(f"### 2.2 True Shannon Capacity Cliff (Exact Discrete Quantized $H(V|K) = {h_exact}$ bits, Real Int8 State)")
+        lines.append(f"### 2.2 Nominal Quantization Sweep ($H(V|K) = {h_exact}$ bits)")
         lines.append("")
         sc_ratios = sorted({r["x_value"] for r in sc_rows})
         sc_ops = list(dict.fromkeys(r["operator"] for r in sc_rows))
@@ -210,8 +210,7 @@ def generate_markdown_report(results: Dict[str, Any]) -> str:
             lines.append(f"| `{op}` | " + " | ".join(cells) + " |")
         lines.append("")
         lines.append(
-            "**Shannon Wall Verification:** Across all operators with physically int8-quantized states, recovered information "
-            "strictly obeys $I(V; \\hat{V} \\mid K) \\le \\min(B, H(V|K))$, collapsing sharply below the $B/H = 1.0$ Shannon wall."
+            "The sweep rounds and rescales floating-point states on an adaptive grid. The nominal budget omits the state-dependent scale, and key and value dimensions vary. The later packed-capacity study checks physical byte budgets."
         )
         lines.append("")
 
@@ -515,10 +514,12 @@ def generate_markdown_report(results: Dict[str, Any]) -> str:
 
         # 5.4 Information Bottleneck Plane
         if p5.get("information_bottleneck"):
-            lines.append("### 5.4 Information Bottleneck Plane ($I(H; M)$ Memorization vs. $I(M; Y)$ Generalization)")
+            lines.append("### 5.4 Seen and Unseen Prediction Bit Proxies")
+            lines.append("")
+            lines.append("The seen and unseen bit scores compare predictions with targets on each subset. Continuous scores sum per-coordinate Gaussian correlation proxies, which can double-count dependent outputs.")
             lines.append("")
             ib_rows = p5["information_bottleneck"]
-            lines.append("| World | Operator | State | $I(H; M)$ bits | $I(M; Y)$ bits | Ratio $I(M;Y)/I(H;M)$ | Unseen OOD MSE |")
+            lines.append("| World | Operator | State | Seen bit proxy | Unseen bit proxy | Unseen / seen | Unseen OOD MSE |")
             lines.append("| :--- | :--- | ---: | ---: | ---: | ---: | ---: |")
             for r in ib_rows:
                 lines.append(
@@ -575,5 +576,9 @@ def main(argv: List[str] | None = None) -> Dict[str, Any]:
     return results
 
 
-if __name__ == "__main__":
+def cli() -> None:
     main()
+
+
+if __name__ == "__main__":
+    cli()

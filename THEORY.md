@@ -124,9 +124,9 @@ For continuous vector targets $V$, we strictly separate:
 - **Uncalibrated Rate–Distortion Lower Bound:** $R_{\text{RD}} = N_{\text{eff}} \sum_{d=1}^{d_v} \frac{1}{2}\log_2\!\big(\max(1, \operatorname{Var}(V_d)/\operatorname{MSE}_d)\big)$ (penalizes amplitude/scale distortion).
 - **Scale-Invariant Linearly Recoverable Mutual Information:** $I_{\text{MI}} = N_{\text{eff}} \sum_{d=1}^{d_v} -\frac{1}{2}\log_2\!\big(\max(\epsilon, 1 - r_d^2)\big)$ with $r_d = \operatorname{Corr}(V_d, \hat{V}_d)$ (invariant to trivial scalar rescaling).
 
-For exact discrete $b$-bit targets (Shannon Cliff & M3), we evaluate the exact Fano-consistent mutual information lower bound against true source entropy $H(V \mid K) = N b$ bits on physically quantized (`int8`) states, verifying $I(V; \hat{V} \mid K) \le \min(B, H(V \mid K))$.
+For independent uniform $b$-bit targets the source entropy is $H(V\mid K)=Nb$. The discrete benchmark reports Fano-style bit estimates from empirical recall. The sweep rounds and rescales floating-point states on an adaptive grid. The nominal budget omits the state-dependent scale, and key and value dimensions vary. The later packed-capacity study checks physical byte budgets. [Physical packed-capacity study](docs/research/MEMORY_POWER.md)
 
-### Information Bottleneck & Amortized Compute
+### Prediction Proxies & Amortized Compute
 To directly measure whether a memory transforms experience into simpler, cheaper, and more generalizable future computation, Phase 05 tracks:
-- **Information Bottleneck Plane:** History retention $I(H; M)$ (seen training items) vs. future predictive utility $I(M; Y)$ (unseen ID + OOD queries) and compression ratio $I(M; Y) / I(H; M)$.
+- **Seen and unseen prediction proxies:** Compare the readout scores on these two query subsets and report their ratio. The seen and unseen bit scores compare predictions with targets on each subset. Continuous scores sum per-coordinate Gaussian correlation proxies, which can double-count dependent outputs.
 - **Amortized Query-Time Compute:** FLOPs per future query as history length $T \to \infty$, contrasting $O(T)$ explicit retrieval against $O(1)$ compiled structural rules.

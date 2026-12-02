@@ -243,7 +243,7 @@ def generate_m1_shannon_cliff(
     orthogonal_keys: bool = False,
     seed: int = 0,
 ) -> Episode:
-    """True Shannon Cliff exact discrete quantized associative recall generator.
+    """Associative recall generator with uniform discrete targets.
 
     Maps ``num_pairs`` unit-norm keys to exact uniform ``value_bits``-bit
     discrete codewords so ``H(V | K) = num_pairs * value_bits`` is 100% exact

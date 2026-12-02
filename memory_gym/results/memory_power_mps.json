@@ -1,0 +1,775 @@
+{
+  "meta": {
+    "device": "mps",
+    "torch": "2.15.0",
+    "utc_timestamp": "2026-12-01T21:00:54.514743+00:00",
+    "mps_cpu_fallback": "0",
+    "runtime_seconds_before_cpu_reference": 5.8355002499883994
+  },
+  "packed_capacity": {
+    "histories": 65536,
+    "rule_bits": 8,
+    "exception_bits": 8,
+    "novel_queries_per_history": 247,
+    "storage_dtype": "uint8",
+    "rows": [
+      {
+        "bytes": 0,
+        "stored_rule_bits": 0,
+        "stored_exception_bits": 0,
+        "basis_errors": 262144,
+        "exception_errors": 262144,
+        "novel_errors": 8093696,
+        "joint_successes": 1,
+        "joint_success_upper_bound": 1,
+        "basis_error": 0.5,
+        "exception_error": 0.5,
+        "novel_error": 0.5,
+        "joint_success": 1.52587890625e-05
+      },
+      {
+        "bytes": 1,
+        "stored_rule_bits": 0,
+        "stored_exception_bits": 8,
+        "basis_errors": 262144,
+        "exception_errors": 0,
+        "novel_errors": 8093696,
+        "joint_successes": 256,
+        "joint_success_upper_bound": 256,
+        "basis_error": 0.5,
+        "exception_error": 0.0,
+        "novel_error": 0.5,
+        "joint_success": 0.00390625
+      },
+      {
+        "bytes": 1,
+        "stored_rule_bits": 1,
+        "stored_exception_bits": 7,
+        "basis_errors": 229376,
+        "exception_errors": 32768,
+        "novel_errors": 8093696,
+        "joint_successes": 256,
+        "joint_success_upper_bound": 256,
+        "basis_error": 0.4375,
+        "exception_error": 0.0625,
+        "novel_error": 0.5,
+        "joint_success": 0.00390625
+      },
+      {
+        "bytes": 1,
+        "stored_rule_bits": 2,
+        "stored_exception_bits": 6,
+        "basis_errors": 196608,
+        "exception_errors": 65536,
+        "novel_errors": 8060928,
+        "joint_successes": 256,
+        "joint_success_upper_bound": 256,
+        "basis_error": 0.375,
+        "exception_error": 0.125,
+        "novel_error": 0.4979757085020243,
+        "joint_success": 0.00390625
+      },
+      {
+        "bytes": 1,
+        "stored_rule_bits": 3,
+        "stored_exception_bits": 5,
+        "basis_errors": 163840,
+        "exception_errors": 98304,
+        "novel_errors": 7962624,
+        "joint_successes": 256,
+        "joint_success_upper_bound": 256,
+        "basis_error": 0.3125,
+        "exception_error": 0.1875,
+        "novel_error": 0.49190283400809715,
+        "joint_success": 0.00390625
+      },
+      {
+        "bytes": 1,
+        "stored_rule_bits": 4,
+        "stored_exception_bits": 4,
+        "basis_errors": 131072,
+        "exception_errors": 131072,
+        "novel_errors": 7733248,
+        "joint_successes": 256,
+        "joint_success_upper_bound": 256,
+        "basis_error": 0.25,
+        "exception_error": 0.25,
+        "novel_error": 0.4777327935222672,
+        "joint_success": 0.00390625
+      },
+      {
+        "bytes": 1,
+        "stored_rule_bits": 5,
+        "stored_exception_bits": 3,
+        "basis_errors": 98304,
+        "exception_errors": 163840,
+        "novel_errors": 7241728,
+        "joint_successes": 256,
+        "joint_success_upper_bound": 256,
+        "basis_error": 0.1875,
+        "exception_error": 0.3125,
+        "novel_error": 0.4473684210526316,
+        "joint_success": 0.00390625
+      },
+      {
+        "bytes": 1,
+        "stored_rule_bits": 6,
+        "stored_exception_bits": 2,
+        "basis_errors": 65536,
+        "exception_errors": 196608,
+        "novel_errors": 6225920,
+        "joint_successes": 256,
+        "joint_success_upper_bound": 256,
+        "basis_error": 0.125,
+        "exception_error": 0.375,
+        "novel_error": 0.38461538461538464,
+        "joint_success": 0.00390625
+      },
+      {
+        "bytes": 1,
+        "stored_rule_bits": 7,
+        "stored_exception_bits": 1,
+        "basis_errors": 32768,
+        "exception_errors": 229376,
+        "novel_errors": 4161536,
+        "joint_successes": 256,
+        "joint_success_upper_bound": 256,
+        "basis_error": 0.0625,
+        "exception_error": 0.4375,
+        "novel_error": 0.25708502024291496,
+        "joint_success": 0.00390625
+      },
+      {
+        "bytes": 1,
+        "stored_rule_bits": 8,
+        "stored_exception_bits": 0,
+        "basis_errors": 0,
+        "exception_errors": 262144,
+        "novel_errors": 0,
+        "joint_successes": 256,
+        "joint_success_upper_bound": 256,
+        "basis_error": 0.0,
+        "exception_error": 0.5,
+        "novel_error": 0.0,
+        "joint_success": 0.00390625
+      },
+      {
+        "bytes": 2,
+        "stored_rule_bits": 8,
+        "stored_exception_bits": 8,
+        "basis_errors": 0,
+        "exception_errors": 0,
+        "novel_errors": 0,
+        "joint_successes": 65536,
+        "joint_success_upper_bound": 65536,
+        "basis_error": 0.0,
+        "exception_error": 0.0,
+        "novel_error": 0.0,
+        "joint_success": 1.0
+      }
+    ]
+  },
+  "packed_hidden_support": {
+    "rule_bits": 8,
+    "candidate_keys": [
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12
+    ],
+    "storage_dtype": "uint8",
+    "worlds": [
+      {
+        "exception_count": 0,
+        "possible_supports": 1,
+        "histories": 256,
+        "minimum_exact_bits": 8,
+        "rows": [
+          {
+            "bytes": 0,
+            "joint_successes": 1,
+            "joint_success_upper_bound": 1,
+            "joint_success": 0.00390625
+          },
+          {
+            "bytes": 1,
+            "joint_successes": 256,
+            "joint_success_upper_bound": 256,
+            "joint_success": 1.0
+          }
+        ]
+      },
+      {
+        "exception_count": 2,
+        "possible_supports": 28,
+        "histories": 7168,
+        "minimum_exact_bits": 13,
+        "rows": [
+          {
+            "bytes": 0,
+            "joint_successes": 1,
+            "joint_success_upper_bound": 1,
+            "joint_success": 0.00013950892857142856
+          },
+          {
+            "bytes": 1,
+            "joint_successes": 256,
+            "joint_success_upper_bound": 256,
+            "joint_success": 0.03571428571428571
+          },
+          {
+            "bytes": 2,
+            "joint_successes": 7168,
+            "joint_success_upper_bound": 7168,
+            "joint_success": 1.0
+          }
+        ]
+      },
+      {
+        "exception_count": 4,
+        "possible_supports": 70,
+        "histories": 17920,
+        "minimum_exact_bits": 15,
+        "rows": [
+          {
+            "bytes": 0,
+            "joint_successes": 1,
+            "joint_success_upper_bound": 1,
+            "joint_success": 5.580357142857143e-05
+          },
+          {
+            "bytes": 1,
+            "joint_successes": 256,
+            "joint_success_upper_bound": 256,
+            "joint_success": 0.014285714285714285
+          },
+          {
+            "bytes": 2,
+            "joint_successes": 17920,
+            "joint_success_upper_bound": 17920,
+            "joint_success": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "m4": {
+    "seed_start": 16000,
+    "seed_count": 32,
+    "histories_per_seed": 16,
+    "writes_per_history": 32,
+    "key_dim": 8,
+    "value_dim": 8,
+    "huber_threshold": 0.525,
+    "huber_iterations": 12,
+    "ood_queries_per_history": 64,
+    "id_queries_per_history": 32,
+    "worlds": [
+      {
+        "exception_fraction": 0.0,
+        "histories": 512,
+        "seen_queries": "clean writes",
+        "row_budget_bytes": 1024,
+        "max_abs_online_ridge_vs_replay": 1.430511474609375e-06,
+        "full_archive_crossovers": {},
+        "rows": [
+          {
+            "operator": "online_ridge",
+            "persistent_bytes": 612,
+            "within_budget": true,
+            "seen_mse": 1.1017948082781004e-06,
+            "unseen_ood_mse": 7.643624201136845e-06,
+            "hybrid_minus_operator_seen_ci95": [
+              0.00010053344364227001,
+              0.0001140230959801869
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              0.0008162106791075984,
+              0.0009479240188241533
+            ],
+            "median_write_ms_per_batch": 6.368562520947307,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 1.3569379807449877
+          },
+          {
+            "operator": "rule_residuals",
+            "persistent_bytes": 1002,
+            "within_budget": true,
+            "seen_mse": 0.00010831338590833184,
+            "unseen_ood_mse": 0.0008889766013453482,
+            "hybrid_minus_operator_seen_ci95": [
+              0.0,
+              0.0
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              0.0,
+              0.0
+            ],
+            "median_write_ms_per_batch": 19.46035400032997,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 2.327853988390416
+          },
+          {
+            "operator": "fifo_lookup",
+            "persistent_bytes": 1024,
+            "within_budget": true,
+            "seen_mse": 0.033187974244356155,
+            "unseen_ood_mse": 0.25705996342003345,
+            "hybrid_minus_operator_seen_ci95": [
+              -0.03369339905128186,
+              -0.0324358171846086
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.2605579842978841,
+              -0.25199916827168634
+            ],
+            "median_write_ms_per_batch": 0.46800001291558146,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 2.2756250109523535
+          },
+          {
+            "operator": "fifo_ridge",
+            "persistent_bytes": 1024,
+            "within_budget": true,
+            "seen_mse": 2.63033354599429e-05,
+            "unseen_ood_mse": 0.00016819983920868253,
+            "hybrid_minus_operator_seen_ci95": [
+              7.444127062399275e-05,
+              8.9861175794681e-05
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              0.0006511101229421002,
+              0.0007921876096361302
+            ],
+            "median_write_ms_per_batch": 0.46800001291558146,
+            "median_read_preparation_ms_per_batch": 2.1983124897815287,
+            "median_queries_ms_per_batch": 0.34022951149381697
+          },
+          {
+            "operator": "fifo_huber",
+            "persistent_bytes": 1024,
+            "within_budget": true,
+            "seen_mse": 2.63033354599429e-05,
+            "unseen_ood_mse": 0.00016819983920868253,
+            "hybrid_minus_operator_seen_ci95": [
+              7.444127062399275e-05,
+              8.9861175794681e-05
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              0.0006511101229421002,
+              0.0007921876096361302
+            ],
+            "median_write_ms_per_batch": 0.46800001291558146,
+            "median_read_preparation_ms_per_batch": 6.306458497419953,
+            "median_queries_ms_per_batch": 0.3341039991937578
+          },
+          {
+            "operator": "full_lookup",
+            "persistent_bytes": 2048,
+            "within_budget": false,
+            "seen_mse": 0.0,
+            "unseen_ood_mse": 0.22909649787470698,
+            "hybrid_minus_operator_seen_ci95": [
+              0.00010161174821519126,
+              0.00011513541425074436
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.2323605181652056,
+              -0.22413073492384683
+            ],
+            "median_write_ms_per_batch": 0.4377079603727907,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 2.3843335220590234
+          },
+          {
+            "operator": "full_ridge",
+            "persistent_bytes": 2048,
+            "within_budget": false,
+            "seen_mse": 0.0,
+            "unseen_ood_mse": 7.643712720550866e-06,
+            "hybrid_minus_operator_seen_ci95": [
+              0.00010161174821519126,
+              0.00011513541425074436
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              0.0008162105813035225,
+              0.0009479239175973931
+            ],
+            "median_write_ms_per_batch": 0.4377079603727907,
+            "median_read_preparation_ms_per_batch": 2.009646501392126,
+            "median_queries_ms_per_batch": 0.38706298801116645
+          },
+          {
+            "operator": "full_huber",
+            "persistent_bytes": 2048,
+            "within_budget": false,
+            "seen_mse": 0.0,
+            "unseen_ood_mse": 7.643712720550866e-06,
+            "hybrid_minus_operator_seen_ci95": [
+              0.00010161174821519126,
+              0.00011513541425074436
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              0.0008162105813035225,
+              0.0009479239175973931
+            ],
+            "median_write_ms_per_batch": 0.4377079603727907,
+            "median_read_preparation_ms_per_batch": 6.191500520799309,
+            "median_queries_ms_per_batch": 0.37964549846947193
+          }
+        ]
+      },
+      {
+        "exception_fraction": 0.25,
+        "histories": 512,
+        "seen_queries": "exceptions",
+        "row_budget_bytes": 1024,
+        "max_abs_online_ridge_vs_replay": 1.802295446395874e-05,
+        "full_archive_crossovers": {
+          "full_ridge": {
+            "exception_query_share": 0.5506384851975334,
+            "bootstrap_draws_with_crossing": 4000,
+            "ci95": [
+              0.5423507300826919,
+              0.5590228863262204
+            ]
+          },
+          "full_huber": {
+            "exception_query_share": 0.22485773742132953,
+            "bootstrap_draws_with_crossing": 4000,
+            "ci95": [
+              0.214220294753513,
+              0.23616170968724554
+            ]
+          }
+        },
+        "rows": [
+          {
+            "operator": "online_ridge",
+            "persistent_bytes": 612,
+            "within_budget": true,
+            "seen_mse": 0.16060975985601544,
+            "unseen_ood_mse": 0.0872356144245714,
+            "hybrid_minus_operator_seen_ci95": [
+              -0.10698146359063684,
+              -0.10412664700124878
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.0693952883084421,
+              -0.06557106613618088
+            ],
+            "median_write_ms_per_batch": 6.410916510503739,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 1.4283540076576173
+          },
+          {
+            "operator": "rule_residuals",
+            "persistent_bytes": 1002,
+            "within_budget": true,
+            "seen_mse": 0.05505333642940968,
+            "unseen_ood_mse": 0.019774377578869462,
+            "hybrid_minus_operator_seen_ci95": [
+              0.0,
+              0.0
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              0.0,
+              0.0
+            ],
+            "median_write_ms_per_batch": 19.379500503418967,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 2.4059170100372285
+          },
+          {
+            "operator": "fifo_lookup",
+            "persistent_bytes": 1024,
+            "within_budget": true,
+            "seen_mse": 0.1827508662827313,
+            "unseen_ood_mse": 0.2876144191250205,
+            "hybrid_minus_operator_seen_ci95": [
+              -0.1335130277351709,
+              -0.12195360657642595
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.27208761388319547,
+              -0.26367097991605987
+            ],
+            "median_write_ms_per_batch": 0.4565624985843897,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 2.2464579669758677
+          },
+          {
+            "operator": "fifo_ridge",
+            "persistent_bytes": 1024,
+            "within_budget": true,
+            "seen_mse": 0.17991232639178634,
+            "unseen_ood_mse": 0.30575462291017175,
+            "hybrid_minus_operator_seen_ci95": [
+              -0.13005216310266404,
+              -0.11965155446669087
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.3014375629310962,
+              -0.2720390492671868
+            ],
+            "median_write_ms_per_batch": 0.4565624985843897,
+            "median_read_preparation_ms_per_batch": 2.0548755128402263,
+            "median_queries_ms_per_batch": 0.3493329859338701
+          },
+          {
+            "operator": "fifo_huber",
+            "persistent_bytes": 1024,
+            "within_budget": true,
+            "seen_mse": 0.17086100950837135,
+            "unseen_ood_mse": 0.24634458124637604,
+            "hybrid_minus_operator_seen_ci95": [
+              -0.12046561976603698,
+              -0.11114531956263818
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.239318691889639,
+              -0.2150726615131134
+            ],
+            "median_write_ms_per_batch": 0.4565624985843897,
+            "median_read_preparation_ms_per_batch": 6.350250012474135,
+            "median_queries_ms_per_batch": 0.34545850940048695
+          },
+          {
+            "operator": "full_lookup",
+            "persistent_bytes": 2048,
+            "within_budget": false,
+            "seen_mse": 0.0,
+            "unseen_ood_mse": 0.2485287617892027,
+            "hybrid_minus_operator_seen_ci95": [
+              0.05394092048227321,
+              0.05607380350993481
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.23284368774329778,
+              -0.22472016357496613
+            ],
+            "median_write_ms_per_batch": 0.44560403330251575,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 2.3483130207750946
+          },
+          {
+            "operator": "full_ridge",
+            "persistent_bytes": 2048,
+            "within_budget": false,
+            "seen_mse": 0.0,
+            "unseen_ood_mse": 0.08723561931401491,
+            "hybrid_minus_operator_seen_ci95": [
+              0.05394092048227321,
+              0.05607380350993481
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.06939529733062955,
+              -0.06557107586268103
+            ],
+            "median_write_ms_per_batch": 0.44560403330251575,
+            "median_read_preparation_ms_per_batch": 2.042792009888217,
+            "median_queries_ms_per_batch": 0.3946665092371404
+          },
+          {
+            "operator": "full_huber",
+            "persistent_bytes": 2048,
+            "within_budget": false,
+            "seen_mse": 0.0,
+            "unseen_ood_mse": 0.035744566877838224,
+            "hybrid_minus_operator_seen_ci95": [
+              0.05394092048227321,
+              0.05607380350993481
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.017079344824014697,
+              -0.014973206767172087
+            ],
+            "median_write_ms_per_batch": 0.44560403330251575,
+            "median_read_preparation_ms_per_batch": 6.463833502493799,
+            "median_queries_ms_per_batch": 0.37747950409539044
+          }
+        ]
+      },
+      {
+        "exception_fraction": 0.5,
+        "histories": 512,
+        "seen_queries": "exceptions",
+        "row_budget_bytes": 1024,
+        "max_abs_online_ridge_vs_replay": 1.7374753952026367e-05,
+        "full_archive_crossovers": {
+          "full_ridge": {
+            "exception_query_share": 0.4436626335063984,
+            "bootstrap_draws_with_crossing": 4000,
+            "ci95": [
+              0.4350621302467096,
+              0.4524745167450226
+            ]
+          },
+          "full_huber": {
+            "exception_query_share": 0.22843692068064,
+            "bootstrap_draws_with_crossing": 4000,
+            "ci95": [
+              0.21591809312615576,
+              0.24122939400341167
+            ]
+          }
+        },
+        "rows": [
+          {
+            "operator": "online_ridge",
+            "persistent_bytes": 612,
+            "within_budget": true,
+            "seen_mse": 0.17526636365801096,
+            "unseen_ood_mse": 0.17306485399603844,
+            "hybrid_minus_operator_seen_ci95": [
+              -0.042101469915360214,
+              -0.03926335879368707
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.11118243114324286,
+              -0.10376152151438874
+            ],
+            "median_write_ms_per_batch": 6.079125480027869,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 1.2550624669529498
+          },
+          {
+            "operator": "rule_residuals",
+            "persistent_bytes": 1002,
+            "within_budget": true,
+            "seen_mse": 0.13462169421836734,
+            "unseen_ood_mse": 0.06570802011992782,
+            "hybrid_minus_operator_seen_ci95": [
+              0.0,
+              0.0
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              0.0,
+              0.0
+            ],
+            "median_write_ms_per_batch": 19.16662498842925,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 2.274937985930592
+          },
+          {
+            "operator": "fifo_lookup",
+            "persistent_bytes": 1024,
+            "within_budget": true,
+            "seen_mse": 0.2004347275942564,
+            "unseen_ood_mse": 0.31327738147228956,
+            "hybrid_minus_operator_seen_ci95": [
+              -0.0689850343274884,
+              -0.06261462417896838
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.2524766010174062,
+              -0.24265999626368284
+            ],
+            "median_write_ms_per_batch": 0.45247949310578406,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 2.0127710013184696
+          },
+          {
+            "operator": "fifo_ridge",
+            "persistent_bytes": 1024,
+            "within_budget": true,
+            "seen_mse": 0.23359905928373337,
+            "unseen_ood_mse": 0.598789481446147,
+            "hybrid_minus_operator_seen_ci95": [
+              -0.10421154440846295,
+              -0.09382531202863902
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.5504871701239609,
+              -0.5148016083898256
+            ],
+            "median_write_ms_per_batch": 0.45247949310578406,
+            "median_read_preparation_ms_per_batch": 2.041541476501152,
+            "median_queries_ms_per_batch": 0.3520625177770853
+          },
+          {
+            "operator": "fifo_huber",
+            "persistent_bytes": 1024,
+            "within_budget": true,
+            "seen_mse": 0.22404201002791524,
+            "unseen_ood_mse": 0.5432412065565586,
+            "hybrid_minus_operator_seen_ci95": [
+              -0.09424318334786222,
+              -0.08462136959424242
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.49602427989593706,
+              -0.458876986982068
+            ],
+            "median_write_ms_per_batch": 0.45247949310578406,
+            "median_read_preparation_ms_per_batch": 6.233791500562802,
+            "median_queries_ms_per_batch": 0.34193703322671354
+          },
+          {
+            "operator": "full_lookup",
+            "persistent_bytes": 2048,
+            "within_budget": false,
+            "seen_mse": 0.0,
+            "unseen_ood_mse": 0.2680770973674953,
+            "hybrid_minus_operator_seen_ci95": [
+              0.13340068059042096,
+              0.13580639724386856
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.2068434544664342,
+              -0.1977348733547842
+            ],
+            "median_write_ms_per_batch": 0.4428545362316072,
+            "median_read_preparation_ms_per_batch": 0.0,
+            "median_queries_ms_per_batch": 2.2601665114052594
+          },
+          {
+            "operator": "full_ridge",
+            "persistent_bytes": 2048,
+            "within_budget": false,
+            "seen_mse": 0.0,
+            "unseen_ood_mse": 0.17306484887376428,
+            "hybrid_minus_operator_seen_ci95": [
+              0.13340068059042096,
+              0.13580639724386856
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.11118241403019055,
+              -0.10376152468088548
+            ],
+            "median_write_ms_per_batch": 0.4428545362316072,
+            "median_read_preparation_ms_per_batch": 2.032583492109552,
+            "median_queries_ms_per_batch": 0.38691647932864726
+          },
+          {
+            "operator": "full_huber",
+            "persistent_bytes": 2048,
+            "within_budget": false,
+            "seen_mse": 0.0,
+            "unseen_ood_mse": 0.10556550696492195,
+            "hybrid_minus_operator_seen_ci95": [
+              0.13340068059042096,
+              0.13580639724386856
+            ],
+            "hybrid_minus_operator_unseen_ci95": [
+              -0.042848857989883984,
+              -0.0370066323550418
+            ],
+            "median_write_ms_per_batch": 0.4428545362316072,
+            "median_read_preparation_ms_per_batch": 6.1833125073462725,
+            "median_queries_ms_per_batch": 0.37658351357094944
+          }
+        ]
+      }
+    ]
+  },
+  "cpu_reference": {
+    "packed_counts_equal": true,
+    "hidden_support_counts_equal": true,
+    "max_abs_m4_mean_mse_difference": 4.0978193283081055e-08
+  }
+}

@@ -26,7 +26,7 @@ dependencies = [
 ]
 
 [project.scripts]
-memory-gym-bench = "memory_gym.experiments.run_all:main"
+memory-gym-bench = "memory_gym.experiments.run_all:cli"
 memory-gym-lab = "memory_gym.web.server:main"
 
 [build-system]

@@ -492,19 +492,18 @@ def _run_shannon_cliff_sweep(
     device: torch.device | str = "cpu",
     quick: bool = False,
 ) -> List[Dict[str, Any]]:
-    """Probe the true Shannon capacity cliff B / H(X) in [0.25, 0.5, 1.0, 2.0, 4.0].
+    """Compare discrete recall under nominal adaptive quantization budgets.
 
-    Uses exact discrete quantized codewords (`generate_m1_shannon_cliff`, N=8,
-    value_bits=32 => exact H(V|K) = 256 bits) and physically bottlenecked +
-    real int8-quantized (`bits_per_float=8`) memory states so every operator's
-    actual physical state bit budget B matches `ratio * H(X)` honestly.
+    The discrete source has 256 bits. States are rounded and rescaled in
+    floating point, the nominal budget omits the scale, and representation
+    dimensions vary across configurations.
     """
     ratios = [0.25, 0.5, 1.0, 2.0, 4.0] if not quick else [0.25, 1.0, 4.0]
     num_pairs = 8
     value_bits = 32  # exact H(X) = 256 bits (multi-byte coordinate PAM)
-    bits_q = 8  # real 8-bit uniform quantization on stored state tensors
+    bits_q = 8  # nominal grid precision for round-and-rescale
 
-    # Exact physical configurations matching B <= ratio * 256 bits at bits_per_float=8:
+    # Nominal configurations targeting B <= ratio * 256 bits at bits_per_float=8:
     # - softmax_bounded (d_k=d_v=4 => 8 floats/slot = 64 bits/slot, and d=8 at r=4):
     #     0.25->(4,4,1)=64b, 0.5->(4,4,2)=128b, 1.0->(4,4,4)=256b, 2.0->(4,4,8)=512b, 4.0->(8,8,8)=1024b
     # - matrix memories (d_k * d_v * 8 bits):
@@ -761,7 +760,7 @@ def run_phase03_track1(
         episodic_slots=8,
     )
 
-    # 2. M1 True Shannon Cliff Sweep: B / H(X) in [0.25, 0.5, 1.0, 2.0, 4.0]
+    # 2. M1 Nominal Quantization Sweep: B / H(X) in [0.25, 0.5, 1.0, 2.0, 4.0]
     m1_shannon_cliff = _run_shannon_cliff_sweep(
         seeds=seeds,
         batch_size=batch_size,

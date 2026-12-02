@@ -834,20 +834,20 @@
       <div class="section-intro">
         <div>
           <h2>Phase 05 &middot; Frontier Synthesis, Ablations &amp; Core Thesis</h2>
-          <p>Mechanism-isolated ablations, exact discrete Shannon capacity cliff, nonlinear TTT-MLP+Episodic generalization, M8 non-stationary rule-shift plasticity, O(T) vs. O(1) amortized compute crossover, and the Information Bottleneck plane.</p>
+          <p>Mechanism-isolated ablations, nominal quantization sweep, nonlinear TTT-MLP+Episodic generalization, M8 non-stationary rule-shift plasticity, O(T) vs. O(1) amortized compute crossover, and seen and unseen prediction proxies.</p>
         </div>
         <div class="formula-chip">
-          I(H; M) vs. I(M; Y) &nbsp;&middot;&nbsp; O(T) Explicit vs. O(1) Compiled Memory
+          Seen vs. unseen prediction proxies &nbsp;&middot;&nbsp; O(T) Explicit vs. O(1) Compiled Memory
         </div>
       </div>
 
       <div id="phase05-pending" class="pending-card hidden">
         <h3>Phase 05 Benchmark Data Pending</h3>
-        <p>Run the v2 benchmark suite (<code>python -m memory_gym.experiments.run_all</code>) to populate Phase 05 ablations, Shannon cliff, nonlinear worlds, M8 rule shift, amortized compute, and Information Bottleneck diagnostics.</p>
+        <p>Run the v2 benchmark suite (<code>python -m memory_gym.experiments.run_all</code>) to populate Phase 05 ablations, nominal quantization, nonlinear worlds, M8 rule shift, amortized compute, and prediction bit proxies.</p>
       </div>
 
       <div id="phase05-content" class="charts-layout hidden">
-        <!-- Row 1: 6-Way Phase 04 Ablation Matrix & True Shannon Cliff -->
+        <!-- Row 1: 6-Way Phase 04 Ablation Matrix & Nominal Quantization Sweep -->
         <div class="chart-row-2">
           <article class="card chart-card">
             <div class="card-head">
@@ -869,8 +869,8 @@
           <article class="card chart-card">
             <div class="card-head">
               <div>
-                <span class="card-kicker">M1 Exact Discrete Codeword Bound</span>
-                <h3>True Shannon Capacity Cliff (B / H(X) Sweep)</h3>
+                <span class="card-kicker">M1 Discrete Targets</span>
+                <h3>Nominal Quantization Sweep (B / H)</h3>
               </div>
               <div class="segmented compact" id="shannon-cliff-metric">
                 <button type="button" class="seg-btn active" data-val="info_retention_ratio">Retention I/H</button>
@@ -882,7 +882,7 @@
             <div class="svg-wrap">
               <svg id="chart-shannon-cliff" class="chart-svg" viewBox="0 0 600 300"></svg>
             </div>
-            <p class="chart-footnote">Vertical dashed line marks the exact Shannon lossless wall B = H(X); diagonal bound shows theoretical ceiling min(1, B/H(X)).</p>
+            <p class="chart-footnote">The reference uses nominal B. States remain floating point after adaptive rescaling, and the budget omits the scale.</p>
           </article>
         </div>
 
@@ -956,8 +956,8 @@
           <article class="card chart-card">
             <div class="card-head">
               <div>
-                <span class="card-kicker">Information Bottleneck Plane</span>
-                <h3>History Compression I(H; M) vs. Predictive Sufficiency I(M; Y)</h3>
+                <span class="card-kicker">Prediction Proxies</span>
+                <h3>Seen and Unseen Prediction Bit Proxies</h3>
               </div>
               <div class="segmented compact" id="p5-ib-world">
                 <button type="button" class="seg-btn active" data-val="all">All Worlds</button>

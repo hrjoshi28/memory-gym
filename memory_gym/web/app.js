@@ -2008,11 +2008,11 @@
     table.innerHTML = html;
   }
 
-  // 5.2: True Shannon Cliff
+  // 5.2: Nominal quantization diagnostic
   function renderShannonCliff(rows) {
     const svg = document.getElementById("chart-shannon-cliff");
     if (!rows.length) {
-      if (svg) { clearEl(svg); svg.appendChild(el("text", { x: 280, y: 150, "text-anchor": "middle", fill: "var(--ink-subtle)", "font-size": 12.5 }, "Shannon cliff data pending")); }
+      if (svg) { clearEl(svg); svg.appendChild(el("text", { x: 280, y: 150, "text-anchor": "middle", fill: "var(--ink-subtle)", "font-size": 12.5 }, "Quantization sweep data pending")); }
       return;
     }
 
@@ -2020,14 +2020,14 @@
     const xVals = [...new Set(rows.map((r) => Number(r.x_value)))].sort((a, b) => a - b);
     let refSeries = null;
     if (metric === "info_retention_ratio") {
-      refSeries = xVals.map((x) => ({ x, y: Math.min(1.0, x), label: "Shannon Ceiling min(1, B/H)" }));
+      refSeries = xVals.map((x) => ({ x, y: Math.min(1.0, x), label: "Nominal reference min(1, B/H)" }));
     } else if (metric === "recoverable_bits") {
       const hMap = new Map();
       rows.forEach((r) => {
         const h = r.metrics_mean ? r.metrics_mean.source_entropy_bits : null;
         if (h !== null && h !== undefined) hMap.set(Number(r.x_value), Math.min(Number(h), Number(r.x_value) * Number(h)));
       });
-      if (hMap.size) refSeries = [...hMap.entries()].map(([x, y]) => ({ x, y, label: "Shannon Bound min(B, H)" }));
+      if (hMap.size) refSeries = [...hMap.entries()].map(([x, y]) => ({ x, y, label: "Nominal reference min(B, H)" }));
     }
 
     const yLabels = {
@@ -2039,10 +2039,10 @@
     renderLineChart("chart-shannon-cliff", "chart-shannon-cliff-legend", {
       rows,
       metricKey: metric,
-      xLabel: "Shannon Budget Ratio B / H(X)",
+      xLabel: "Nominal budget ratio B / H(X)",
       yLabel: yLabels[metric] || metric,
       referenceSeries: refSeries,
-      verticalRefX: { x: 1.0, label: "Shannon Wall (B=H)" },
+      verticalRefX: { x: 1.0, label: "Nominal B = H" },
       yMaxForce: metric === "recoverable_bits" ? null : 1.05,
       formatY: (v) => (metric === "recoverable_bits" ? fmtNum(v, 1) : fmtPct(v)),
     });
@@ -2257,8 +2257,8 @@
 
     if (legendEl) {
       legendEl.innerHTML = `
-        <span class="legend-pill" style="cursor:default;">X: History Memorization I(H; M)</span>
-        <span class="legend-pill" style="cursor:default;">Y: Predictive Generalization I(M; Y)</span>
+        <span class="legend-pill" style="cursor:default;">X: Seen prediction bit proxy</span>
+        <span class="legend-pill" style="cursor:default;">Y: Unseen prediction bit proxy</span>
         <span class="legend-pill" style="cursor:default;">↖ Upper-Left = Optimal Compression</span>
       `;
     }
@@ -2295,11 +2295,11 @@
 
     svg.appendChild(el("line", { x1: m.l, y1: m.t, x2: m.l, y2: H - m.b, stroke: "var(--axis-line)", "stroke-width": 1.3 }));
     svg.appendChild(el("line", { x1: m.l, y1: H - m.b, x2: W - m.r, y2: H - m.b, stroke: "var(--axis-line)", "stroke-width": 1.3 }));
-    svg.appendChild(el("text", { x: m.l + pw / 2, y: H - 8, "text-anchor": "middle", fill: "var(--ink-muted)", "font-size": 11.5 }, "History Mutual Information Proxy I(H; M) [bits]"));
+    svg.appendChild(el("text", { x: m.l + pw / 2, y: H - 8, "text-anchor": "middle", fill: "var(--ink-muted)", "font-size": 11.5 }, "Seen prediction bit proxy"));
     svg.appendChild(el("text", {
       x: 15, y: m.t + ph / 2, "text-anchor": "middle", fill: "var(--ink-muted)", "font-size": 11.5,
       transform: `rotate(-90 15 ${m.t + ph / 2})`,
-    }, "Predictive Sufficiency I(M; Y) [bits]"));
+    }, "Unseen prediction bit proxy"));
 
     const maxBits = Math.max(1, ...pts.map((p) => p.sb));
     pts.forEach((p) => {
@@ -2312,9 +2312,9 @@
       circle.addEventListener("mouseenter", (evt) => {
         const rowsTip = [
           ["World", formatLabel(p.world || "M4")],
-          ["I(H; M) Seen Bits", fmtNum(p.ih, 2)],
-          ["I(M; Y) Pred Bits", fmtNum(p.ip, 2)],
-          ["Ratio I(M;Y)/I(H;M)", fmtNum(p.ratio, 3)],
+          ["Seen bit proxy", fmtNum(p.ih, 2)],
+          ["Unseen bit proxy", fmtNum(p.ip, 2)],
+          ["Unseen / seen", fmtNum(p.ratio, 3)],
           ["State Bytes", fmtBytes(p.sb / 8)],
         ];
         if (Number.isFinite(p.ood)) rowsTip.push(["Unseen OOD MSE", fmtNum(p.ood, 4)]);
@@ -2334,7 +2334,7 @@
 
     if (table) {
       let html = `
-        <thead><tr><th>Operator</th><th>World</th><th class="num">I(H;M)</th><th class="num">I(M;Y)</th><th class="num">Ratio</th><th class="num">OOD MSE</th></tr></thead>
+        <thead><tr><th>Operator</th><th>World</th><th class="num">Seen bit proxy</th><th class="num">Unseen bit proxy</th><th class="num">Ratio</th><th class="num">OOD MSE</th></tr></thead>
         <tbody>
       `;
       pts.slice(0, 14).forEach((p) => {
